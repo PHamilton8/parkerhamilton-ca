@@ -65,9 +65,12 @@ body {
   font-size: 92px;
   line-height: 0.95;
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: calc(-0.055em + var(--heading-tracking-increase));
 }
 .home-page .hero h1 .h1-line { display: inline; }
+@media (30rem < width < 44rem) {
+  .home-page .hero h1 .h1-line-3 { white-space: nowrap; }
+}
 .home-page .hero-lede {
   max-width: 35rem;
   margin: 34px 0 0;
@@ -129,7 +132,7 @@ body {
   font-size: 62px;
   line-height: 0.98;
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: calc(-0.055em + var(--heading-tracking-increase));
 }
 .home-page .featured-grid {
   display: grid;
@@ -175,7 +178,7 @@ body {
   font-size: 22px;
   line-height: 1.04;
   font-weight: 800;
-  letter-spacing: -0.045em;
+  letter-spacing: calc(-0.045em + var(--heading-tracking-increase));
 }
 .home-page .project-premise {
   margin: 0;
@@ -467,7 +470,7 @@ body {
   font-size: 74px;
   line-height: 0.98;
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: calc(-0.055em + var(--heading-tracking-increase));
 }
 .home-page .contact-actions {
   grid-area: actions;
@@ -579,7 +582,7 @@ body {
   .home-page .section-heading { margin-bottom: 18px; }
   .home-page .section-heading h2 {
     font-size: 30px;
-    letter-spacing: -0.045em;
+    letter-spacing: calc(-0.045em + var(--heading-tracking-increase));
   }
 
   .home-page .featured-grid {
@@ -751,7 +754,7 @@ body {
     max-width: 15rem;
     font-size: clamp(2.75rem, 12.5vw, 3.05rem);
     line-height: 0.98;
-    letter-spacing: -0.052em;
+    letter-spacing: calc(-0.052em + var(--heading-tracking-increase));
   }
   .home-page .hero h1 .h1-line {
     display: block;
@@ -1070,7 +1073,7 @@ body {
   font-size: clamp(34px, 3.2vw, 48px);
   line-height: 1.02;
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: calc(-0.05em + var(--heading-tracking-increase));
 }
 .home-page .about-copy {
   max-width: none;
@@ -1117,7 +1120,7 @@ body {
   margin: 0;
   font-size: clamp(31px, 3vw, 46px);
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: calc(-0.045em + var(--heading-tracking-increase));
 }
 .home-page .home-email-action {
   min-height: 48px;

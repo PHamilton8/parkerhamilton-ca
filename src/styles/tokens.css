@@ -58,6 +58,8 @@
   --text-lg: 1.25rem;
   --text-xl: clamp(2.15rem, 3.7vw, 3.65rem);
   --text-display: clamp(3.65rem, 6.4vw, 6.25rem);
+  /* Adds 1px at the 92px hero size and scales with each heading. */
+  --heading-tracking-increase: calc(1em / 92);
   --leading-tight: 1.01;
   --leading-heading: 1.08;
   --leading-body: 1.58;

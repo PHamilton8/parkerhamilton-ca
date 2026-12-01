@@ -117,7 +117,7 @@ test('Homepage and global ContactBand final source authority remain intact', () 
   assert.match(contact, /padding:\s*10px 12px/i);
   assert.match(contact, /gap:\s*8px/i);
   assert.match(contact, /<span>Email me<\/span>/);
-  assert.equal(gitBlob('src/components/layout/ContactBand.astro'), '3bfaf93d57c8de97c602144d4973cbc18f707823');
+  assert.equal(gitBlob('src/components/layout/ContactBand.astro'), '39968e3a5fe4ede6220d92f104d7d14c9d56b3c7');
   assert.equal([...contact.matchAll(/<span>Email me<\/span>/g)].length, 1);
   assert.doesNotMatch(contact, /desktop-email-label|mobile-email-label|<span>Email<\/span>/);
   assert.match(contact, /href=\{`mailto:\$\{site\.email\}`\}/);

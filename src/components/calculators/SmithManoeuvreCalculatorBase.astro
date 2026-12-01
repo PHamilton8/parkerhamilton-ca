@@ -613,7 +613,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
     margin: 0;
     font-size: 1.6rem;
     line-height: 1.08;
-    letter-spacing: -0.035em;
+    letter-spacing: calc(-0.035em + var(--heading-tracking-increase));
   }
 
   .smith-reset,
@@ -742,7 +742,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
   }
   .smith-scenario { min-width: 0; padding: 1rem; background: var(--color-surface-soft); }
   .smith-scenario:last-child { background: var(--color-surface-blue); }
-  .smith-scenario h3 { margin: 0 0 0.65rem; font-size: 0.88rem; letter-spacing: -0.01em; }
+  .smith-scenario h3 { margin: 0 0 0.65rem; font-size: 0.88rem; letter-spacing: calc(-0.01em + var(--heading-tracking-increase)); }
   .smith-scenario dl { margin: 0; }
   .smith-scenario dl > div {
     display: flex;
@@ -782,7 +782,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
   .smith-detail-grid dd { margin: 0.18rem 0 0; color: var(--color-ink); font-size: 0.78rem; font-weight: 760; line-height: 1.35; font-variant-numeric: tabular-nums; }
 
   .smith-chart-section { margin-top: 1.55rem; padding-top: 1.35rem; border-top: 1px solid var(--color-line); }
-  .smith-chart-heading h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.02em; }
+  .smith-chart-heading h3 { margin: 0; font-size: 1.05rem; letter-spacing: calc(-0.02em + var(--heading-tracking-increase)); }
   .smith-chart-heading p { margin: 0.2rem 0 0; color: var(--color-muted); font-size: 0.72rem; }
   .smith-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 0.9rem; margin: 0; padding: 0; list-style: none; color: var(--color-muted); font-size: 0.68rem; font-weight: 700; }
   .smith-legend li { display: flex; align-items: center; gap: 0.35rem; }
