@@ -151,7 +151,7 @@ test.describe('copy-locked integrated visual-review baseline', () => {
     await expect(tableTab).toHaveAttribute('aria-selected', 'true');
     const equalGains = page.getByRole('button', { name: 'Equal gains' });
     await equalGains.click();
-    await expect(page.getByText('1.00 = equal perceived gains across the two intervals.')).toBeVisible();
+    await expect(page.getByText('(equal perceived gains across the two intervals)')).toBeVisible();
     const explorerGraph = page.getByRole('tab', { name: 'Line graph' }).last();
     await explorerGraph.click();
     await expect(explorerGraph).toHaveAttribute('aria-selected', 'true');

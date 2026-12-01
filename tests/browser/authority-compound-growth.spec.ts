@@ -163,11 +163,12 @@ test.describe('Compound Growth final monthly-simulator contracts', () => {
     close(upperRight.width, lowerRight.width);
 
     const year30 = await box('.cg-egr__points > div:nth-child(2)');
-    const year40 = await box('.cg-egr__points > div:nth-child(3)');
     const ratio = await box('[data-egr-ratio]');
     const interpretation = await box('[data-egr-interpretation]');
     close(ratio.x + ratio.width / 2, year30.x + year30.width / 2);
-    close(interpretation.x, year40.x, 3);
+    expect(interpretation.x).toBeGreaterThanOrEqual(ratio.x + ratio.width);
+    await expect(page.locator('[data-egr-interpretation]')).toHaveCSS('white-space', 'nowrap');
+    await expect(page.locator('[data-egr-interpretation]')).toHaveCSS('align-self', 'last baseline');
 
     await page.setViewportSize({ width: 820, height: 900 });
     const headingLead = await box('[data-fixed-recreation] .cg-module__heading > div:first-child');

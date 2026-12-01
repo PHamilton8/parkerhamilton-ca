@@ -244,7 +244,7 @@ test('Compound Growth copy lock preserves evidence/explorer boundary', () => {
     includesAll(corpus,[
       'Across five randomized experiments, I tested whether identical retirement-growth projections produce different judgments when shown as a numerical table or a line graph.','Line graphs made compound-growth acceleration more apparent than tables.',
       'The same projection, shown two ways','How the five studies built on each other',
-      'How perceived acceleration was measured','2.61 = the correct ratio for the experimental projection.',
+      'How perceived acceleration was measured','(correct ratio for the experimental projection)',
       'Experiment 4 results','What changed?','What this could mean for retirement tools',
       'Experiment 5: What part of the visual representation matters?',
       'The line graph again exceeded the table on perceived acceleration, but the area-card condition left the exact visual mechanism unresolved.',
@@ -271,7 +271,7 @@ test('Compound Growth copy lock preserves evidence/explorer boundary', () => {
     'The same projection, shown two ways',
     'How the five studies built on each other',
     'How perceived acceleration was measured',
-    '2.61 = the correct ratio for the experimental projection.',
+    '(correct ratio for the experimental projection)',
     'Experiment 4 results', 'What changed?',
     'Testing the visual mechanism',
     'What this could mean for retirement tools',

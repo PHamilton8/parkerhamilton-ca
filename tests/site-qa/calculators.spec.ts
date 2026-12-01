@@ -25,10 +25,12 @@ test('Compound Growth calculator, keyboard tabs and chart points', async ({ page
   await page.keyboard.press('Space');
   await expect(equal).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-egr-ratio]')).toHaveText('1.00');
+  await expect(page.locator('[data-egr-interpretation]')).toHaveText('(equal perceived gains across the two intervals)');
   await audit('equal gains');
   await tabTo(page, experiment);
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-egr-ratio]')).toHaveText('2.61');
+  await expect(page.locator('[data-egr-interpretation]')).toHaveText('(correct ratio for the experimental projection)');
   const marker = page.locator('.cg-result__marker').first();
   await marker.click();
   await expect(marker).toHaveClass(/is-selected/);
