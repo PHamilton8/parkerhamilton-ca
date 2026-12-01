@@ -27,13 +27,15 @@
     "infra:validate-dist": "node scripts/validate-release-dist.mjs",
     "infra:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dry-run",
     "infra:preview-dry-run": "wrangler versions upload --dry-run",
-    "test:release-architecture": "node --test tests/postlaunch-release-architecture.test.mjs"
+    "test:release-architecture": "node --test tests/postlaunch-release-architecture.test.mjs",
+    "test:site-qa": "playwright test --config playwright.site-qa.config.ts"
   },
   "dependencies": {
     "astro": "7.3.3"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.63.0",
     "@types/node": "24.10.1",
     "typescript": "5.9.3",
