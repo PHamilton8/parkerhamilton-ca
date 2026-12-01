@@ -87,13 +87,15 @@ test('growth-ratio displayed operand order matches 2.61', async ({ page }, info)
   await page.goto('/work/compound-growth');
   const explainer = page.locator('[data-egr-explainer]');
   await expect(explainer.locator('[data-egr-ratio]')).toHaveText('2.61');
+  await expect(explainer.locator('.cg-egr__gains')).toHaveText(
+    /Later gain\s*27\.8 − 10\.3 = 17\.5\s*÷\s*Earlier gain\s*10\.3 − 3\.6 = 6\.7/,
+  );
   await screenshot(info, explainer, 'growth ratio operand order');
   const displayedValues = await explainer.locator('.cg-egr__gains').evaluate((group) =>
     [...group.querySelectorAll('strong')]
       .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
       .map((node) => Number(node.textContent?.split('=').at(-1)?.trim())));
-  expect(displayedValues).toHaveLength(2);
-  test.fail(true, 'Owner approval required before changing the visible formula. Remove this marker when correcting the order.');
+  expect(displayedValues).toEqual([17.5, 6.7]);
   expect((displayedValues[0] / displayedValues[1]).toFixed(2)).toBe('2.61');
 });
 
