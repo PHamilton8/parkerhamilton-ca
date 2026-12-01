@@ -5,7 +5,7 @@ import { groceryOptions } from '../../data/grocery-demo';
 
 const codeExcerpts = ["STORE_QUERY_GROUPS = {\n  \"Walmart\": [\"Walmart\", \"Walmart Grocery\"],\n  \"Independent\": [\"Your Independent Grocer\"],\n}\n\nresponse = requests.get(\n  FLIPP_SEARCH_URL, params=params,\n  headers=headers, timeout=timeout_seconds\n)", "response = client.models.generate_content(\n  model=model_name,\n  contents=prompt,\n  config=types.GenerateContentConfig(\n    response_mime_type=\"application/json\"\n  ),\n)\npayload = json.loads(response.text)"];
 ---
-<BaseLayout approvedMobileContact title="Grocery Automation" description="To automate a recurring task at work, I built a Python workflow that turns weekly flyer data into menu options and grocery lists." canonicalPath="/work/grocery-automation">
+<BaseLayout approvedMobileContact title="Grocery Automation" description="A Python and Gemini API workflow that pulls weekly grocery flyer data and builds cost-conscious six-dinner menus and Excel shopping lists." canonicalPath="/work/grocery-automation">
 <article class="grocery-case" data-house-rules="C">
 <header class="grocery-hero">
 <p class="grocery-meta">Python · Flipp/Wishabi · Gemini API · JSON · Excel</p>
@@ -28,7 +28,7 @@ const codeExcerpts = ["STORE_QUERY_GROUPS = {\n  \"Walmart\": [\"Walmart\", \"Wa
 
 </section>
 <section aria-labelledby="json-title" class="grocery-section">
-<div class="editorial-split split-right-heading json-split"><div class="section-heading-block split-heading"><p class="eyebrow">Structured output</p><h2 id="json-title">Switching the output to JSON</h2></div><div class="evidence-column"><div class="section-copy"><p>The first version returned the menu as a block of text. It was easy enough for a person to read, but difficult for Python to turn reliably into an Excel workbook. I changed the response to structured JSON with separate fields for stores, days, meals, ingredients, instructions, and costs.</p><p>The original script parsed the JSON and used those fields to generate the Excel workbook. The public reconstruction adds explicit checks for the expected fields and six-dinner structure.</p></div><pre aria-label="Approved code excerpt showing structured JSON output" class="grocery-code"><code>{codeExcerpts[1]}</code></pre></div></div>
+<div class="editorial-split split-right-heading json-split"><div class="section-heading-block split-heading"><p class="eyebrow">Structured output</p><h2 id="json-title">Switching the output to JSON</h2></div><div class="evidence-column"><div class="section-copy"><p>The first version returned the menu as a block of text. It was easy enough for a person to read, but difficult for Python to turn reliably into an Excel workbook. I changed the response to structured JSON with separate fields for stores, days, meals, ingredients, instructions, and costs.</p><p>The script parsed the JSON and used those fields to build the Excel workbook, with explicit validation checks to make sure every expected field and all six dinners were present.</p></div><pre aria-label="Approved code excerpt showing structured JSON output" class="grocery-code"><code>{codeExcerpts[1]}</code></pre></div></div>
 
 
 </section>
@@ -71,14 +71,13 @@ const codeExcerpts = ["STORE_QUERY_GROUPS = {\n  \"Walmart\": [\"Walmart\", \"Wa
 <div class="editorial-split split-left-heading">
 <div class="section-heading-block split-heading"><p class="eyebrow">Iteration</p><h2 id="grocery-build-title">Getting from working code <span class="grocery-build-title-tail">to a useful file</span></h2></div>
 <div class="section-copy">
-<p>I developed the workflow with Gemini's help, starting with the task I needed to solve and testing the output as we went. When Walmart appeared to have too few food offers, I compared the result with the flyer and added a separate Walmart Grocery query. The script then removed overlapping product-and-price records.</p>
-<p>The first menus were readable prose. Asking for JSON made the response usable by Python: each store option contained dinners, instructions, ingredient quantities and estimated costs. The script wrote Walmart and Independent options into separate Excel sheets so we could choose one store for the week's order.</p>
-<p>Later changes were about making that handoff usable: package sizes, unit costs, meal totals, short cooking instructions, sensible column widths and wrapped text.</p>
+<p>I developed the workflow with Gemini's help, starting with the task I needed to solve and testing the output as I went. When the Walmart query returned too few food offers, I checked the actual flyer, added a separate Walmart Grocery query, and deduplicated overlapping product-and-price records.</p>
+<p>Once the JSON pipeline was stable, the rest of the work went into making the Excel handoff actually usable for ordering: separate tabs for Walmart and Independent, package sizes, unit costs, meal totals, short cooking instructions, sensible column widths, and wrapped text.</p>
 </div>
 </div>
 </section>
 </article>
-<ContactBand mobileEmailLabel />
+<ContactBand />
 </BaseLayout>
 
 <style>

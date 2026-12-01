@@ -53,6 +53,9 @@ const headingText=(html,id)=>{const match=html.match(new RegExp('<h[1-6]\\b[^>]*
 
 const read = relative => fs.readFileSync(path.join(sourceRoot,relative),'utf8');
 const files = {
+  site: read('src/data/site.ts'),
+  featuredCard: read('src/components/project/ProjectCardFeatured.astro'),
+  compactCard: read('src/components/project/ProjectCardCompact.astro'),
   hero: read('src/components/layout/HeroShell.astro'),
   home: read('src/pages/index.astro'),
   projects: read('src/data/projects.ts'),
@@ -86,21 +89,28 @@ function excludesAll(corpus, phrases) {
 test('homepage copy lock is present and obsolete homepage copy is absent', () => {
   includesAll(normalizedText(files.hero + files.home + files.projects + files.contact), [
     'I like figuring things out.',
-    'Most of my projects start with a research question or something I think could work better.',
-    'MSc · Marketing Research & Behavioural Science',
+    'I use behavioural research, experimentation, and analytics to understand how people make decisions and build things that work better.',
     'Explore my work',
     'Selected work',
     'More work',
     'About me',
-    'I like digging into problems, testing ideas, and building useful solutions. Some of my interests include consumer insights, behavioural science, financial decision-making, and automation.',
+    'I like digging into problems, testing ideas, and building useful solutions when I see a way to make a process or decision clearer. Some of my interests include consumer insights, behavioural science, financial decision-making, and workflow automation.',
     'Have a question?',
     'Compound Growth & Retirement Investing',
     'Design Day 2023',
     'Rebuilding AskWill.ca',
     'Grocery Automation',
-    'Automating a Reporting Workflow',
     'Smith Manoeuvre Model',
-    'Coast FI / Net Worth Calculator',
+  ]);
+  includesAll(files.site, [
+    'Parker Hamilton · Behavioural Science & Consumer Insights',
+    'M.Sc. in Management (Marketing & Behavioural Science)',
+  ]);
+  assert.match(files.hero, /\{site\.credential\}/);
+  includesAll(files.featuredCard + files.compactCard, [
+    'Across 5 experiments, I tested how compound growth projections influence retirement judgments.',
+    'Consumer Research', 'Builds & Systems', 'Workflow Automation', 'Coast FI Calculator',
+    'A calculator that models how early contributions give compound growth more time to work and reduce future contribution needs.',
   ]);
   includesAll(files.projects, [
     "Our team built a laser-powered musical instrument that won 1st place at uOttawa's Design Day 2023",
@@ -119,9 +129,9 @@ test('homepage copy lock is present and obsolete homepage copy is absent', () =>
 
 test('Design Day copy lock is present', () => {
   includesAll(files.design, [
-    'For Design Day 2023, we built our own take on a laser-powered musical instrument.',
+    'For Design Day 2023, I managed a cross-functional engineering team to build an accessibility-focused, laser-powered musical instrument.',
     '1st place at Design Day 2023',
-    'Where it started',
+    'Starting with accessibility',
     'Working demo',
     'Here’s the prototype in action.',
     'Break the beam',
@@ -135,14 +145,14 @@ test('Reporting Workflow copy lock is present', () => {
   includesAll(files.reporting, [
     'Excel/VBA · Internal reporting',
     '45+ min', '&lt; 10 min',
-    'Built for and used by a 12-person team.',
+    'I redesigned a recurring reporting process in Excel and VBA so staff could pull structured details, auto-fill information, and generate a prefilled email draft from one workbook.',
     'How the workflow worked',
     'The real workbook contains confidential workplace information, so I rebuilt this demo from scratch with fictional data.',
     'Too much repeated work',
     'Simplifying the workflow',
-    'What stayed manual',
+    'Human in the loop (and managing the transition)',
   ]);
-  excludesAll(files.reporting, ['What I learned']);
+  excludesAll(files.reporting, ['What I learned', 'Built for and used by a 12-person team.', 'Recurring report preparation time.']);
 });
 
 test('Grocery Automation copy lock is present', () => {
@@ -174,10 +184,11 @@ test('Grocery Automation copy lock is present', () => {
 test('AskWill copy lock is present', () => {
   if (isFinal('askWill')) {
     includesAll(normalizedText(files.askwill),[
-      'I built the original AskWill site in Wix and maintained it for several years.',
+      'I built the original AskWill site in Wix and ran it for several years.',
       '“amateur PowerPoint deck” vibe','19-page site now live at AskWill.ca',
       'Starting with the problem','What maintaining the first site taught me',
       'Structure, SEO, and hosting','199','source tests','Firefox + WebKit',
+      'QA checks across routes and forms','browser screenshots reviewed',
       'The rebuilt site is now live at AskWill.ca.',
     ]);
     const liveLinks=[...files.askwill.matchAll(/<a\b[^>]*class="askwill-live-link"[^>]*>[\s\S]*?<\/a>/g)].map(match=>match[0]);
@@ -209,7 +220,7 @@ test('Coast FI copy lock is present without changing engine-facing contract', ()
       '<h1>Coast FI Calculator</h1>','What would it take to hit your Coast target?',
       'Coast FI is an investment strategy built around doing more of your retirement saving early in your career',
       'Where am I now?','Coast by age','When could I Coast?','Retirement target',
-      'Making the public version simpler','Checking the web model','All 34 passed.',
+      'Making the public version simpler','Cross-checking the math in Python','All 34 passed.',
       'Download the workbook','What the calculator leaves out',
       'Today’s dollars · real annual return · month-end contributions · month-level Coast search.',
       '/downloads/Coast_FI_Calculator_Public_Sanitized.xlsx',
@@ -248,10 +259,11 @@ test('Compound Growth copy lock preserves evidence/explorer boundary', () => {
       'Experiment 4 results','What changed?','What this could mean for retirement tools',
       'Experiment 5: What part of the visual representation matters?',
       'The line graph again exceeded the table on perceived acceleration, but the area-card condition left the exact visual mechanism unresolved.',
-      'Create your own compound-growth scenarios',
+      'Examine your own compound growth scenarios',
       'starting invested balance is fixed at $0.',
       'The assumed annual return is converted to an equivalent monthly rate; the existing balance grows each month, then the monthly contribution is added at month-end.',
-      'Illustrative projection only. It does not model fees, taxes, inflation, return volatility, or changes in contributions.',
+      "This is an illustrative projection. It doesn't model fees, taxes, inflation, return volatility, or changes in contributions.",
+      'Fixed projection values', 'Exploratory projection values', '<summary>Model assumptions</summary>',
     ]);
     excludesAll(corpus,['Download thesis','Testing the visual mechanism',
       'Explore a separate compound-growth scenario',
@@ -285,19 +297,20 @@ test('Smith Manoeuvre copy lock is present and calculator math implementation re
   if (isFinal('smith')) {
     const corpus=files.smith+files.smithUi+files.smithBase;
     includesAll(corpus,[
-      'Educational scenario model only. Not financial, tax, legal, or lending advice.',
+      "This is an educational scenario model only! This isn't financial, tax, legal, or lending advice.",
       'What is the Smith Manoeuvre?','Making the comparison fair','Simplifying the model for the web',
-      'What the model leaves out','Download the workbook','Calculations stay in your browser.',
+      'What the model leaves out','Download the workbook',
       'Uses the Canadian semi-annual compounding convention.',
       "import SmithManoeuvreCalculatorBase from './SmithManoeuvreCalculatorBase.astro'",
-      'The public UI fixes the model assumption at 100% of modeled HELOC interest eligible before applying the marginal tax-rate proxy.',
+      'The public UI fixes the model assumption at 100% of modelled HELOC interest eligible before applying the marginal tax-rate proxy.',
       'Actual deductibility depends on the use and tracing of borrowed funds, income-earning purpose, legal obligations, record keeping, and other tax rules.',
       'This calculator does not determine tax eligibility.',
       'Multi-series balances','View yearly model data',
       '/downloads/Smith_Manoeuvre_Public_Sanitized_V2.xlsx',
     ]);
     excludesAll(corpus,['21 regression scenarios · 21 passed · 0 failed','Download the sanitized workbook',
-      'Must be no more than 80% of home value in this model.']);
+      'Must be no more than 80% of home value in this model.', 'Calculations stay in your browser.',
+      'It does not determine tax deductibility or whether the strategy is suitable for you.']);
     assert.doesNotMatch(files.smithBase,/<input\b[^>]*data-smith-field="deductibleInterestAssumption"/);
     assert.match(files.smithBase,/deductibleInterestAssumption:\s*1/);
     assert.match(files.smithBase,/data-fixed-deductible-interest-assumption="1"/);

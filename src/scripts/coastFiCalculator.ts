@@ -194,8 +194,8 @@
         const data = result as ModeAResult;
         const gap = Math.abs(data.coastGapSurplus);
         answer.textContent = data.isAboveCoastThreshold
-          ? 'Your current portfolio is above the modeled Coast threshold.'
-          : `Your current portfolio is about ${currencyWhole.format(gap)} below the modeled Coast threshold.`;
+          ? 'Your current portfolio is above the modelled Coast threshold.'
+          : `Your current portfolio is about ${currencyWhole.format(gap)} below the modelled Coast threshold.`;
         setPrimary('Coast threshold today', currencyWhole.format(data.requiredCoastThresholdToday));
         renderMetrics([
           { label: 'Current invested portfolio', value: currencyWhole.format(shared.currentPortfolio) },
@@ -233,7 +233,7 @@
         const data = result as ModeCResult;
         const contribution = value(inputs.monthlyContribution);
         if (data.reached && data.estimatedCoastAge && data.durationUntilCoast) {
-          answer.textContent = `At ${currencyInput.format(contribution)} per month, the modeled portfolio reaches the Coast threshold at about age ${data.estimatedCoastAge.years}.`;
+          answer.textContent = `At ${currencyInput.format(contribution)} per month, the modelled portfolio reaches the Coast threshold at about age ${data.estimatedCoastAge.years}.`;
           setPrimary('Estimated Coast age', data.estimatedCoastAge.months === 0
             ? `${data.estimatedCoastAge.years} years old`
             : `${data.estimatedCoastAge.years} years ${data.estimatedCoastAge.months} months old`);
@@ -245,7 +245,7 @@
             { label: 'Projected at retirement if contributions continue', value: currencyWhole.format(data.projectedRetirementValueIfContributeToRetirement) },
           ]);
         } else {
-          answer.textContent = 'At this contribution, the modeled portfolio does not reach the Coast threshold before retirement.';
+          answer.textContent = 'At this contribution, the modelled portfolio does not reach the Coast threshold before retirement.';
           setPrimary('Estimated Coast age', 'Not reached by retirement');
           renderMetrics([
             { label: 'Monthly contribution', value: `${currencyInput.format(contribution)} / month` },

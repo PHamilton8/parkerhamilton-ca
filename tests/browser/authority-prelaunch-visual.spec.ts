@@ -81,7 +81,7 @@ test.describe('Wave 2 prelaunch visual authority — Smith section intros', () =
     }
   });
 
-  test('measures the smallest local H1 measures needed for Group 4', async ({ page }, testInfo) => {
+  test('measures the smallest local H1 width needed for Smith', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Rendered max-width measurement is Chromium-specific.');
 
     async function measure(route: string, selector: string, targetLines: number, minRem: number, maxRem: number) {
@@ -117,13 +117,11 @@ test.describe('Wave 2 prelaunch visual authority — Smith section intros', () =
     }
 
     const smith = await measure('/work/smith-manoeuvre', '.smith-hero h1', 1, 62, 66);
-    const reporting = await measure('/work/reporting-workflow', '.reporting-hero h1', 2, 52, 65);
 
     expect(smith).not.toBeNull();
-    expect(reporting).not.toBeNull();
     fs.writeFileSync(
       testInfo.outputPath('h1-measurements.json'),
-      JSON.stringify({ viewport: 1440, smith, reporting }, null, 2),
+      JSON.stringify({ viewport: 1440, smith }, null, 2),
       'utf8',
     );
   });
@@ -137,12 +135,15 @@ test.describe('Wave 2 prelaunch visual authority — route-local H1 measures', (
       const parent = heading.closest(input.parentSelector) as HTMLElement;
       const following = parent.querySelector(input.followingSelector) as HTMLElement;
       const range = document.createRange();
-      range.selectNodeContents(heading);
+      const text = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
       const tops: number[] = [];
-      for (const rect of Array.from(range.getClientRects())) {
-        if (rect.width <= 0 || rect.height <= 0) continue;
-        const top = Math.round(rect.top * 2) / 2;
-        if (!tops.some((value) => Math.abs(value - top) <= 0.5)) tops.push(top);
+      for (let node = text.nextNode(); node; node = text.nextNode()) {
+        range.selectNodeContents(node);
+        for (const rect of Array.from(range.getClientRects())) {
+          if (rect.width <= 0 || rect.height <= 0) continue;
+          const top = Math.round(rect.top * 2) / 2;
+          if (!tops.some((value) => Math.abs(value - top) <= 0.5)) tops.push(top);
+        }
       }
       const headingRect = heading.getBoundingClientRect();
       const parentRect = parent.getBoundingClientRect();
@@ -310,7 +311,7 @@ test.describe('Wave 2 prelaunch visual authority — route-local H1 measures', (
       await page.goto('/work/askwill');
       await page.waitForLoadState('networkidle');
 
-      const geometry = await renderedGeometry(page, '.askwill-hero h1', '.askwill-hero', '.askwill-lede');
+      const geometry = await renderedGeometry(page, '.askwill-hero h1', '.askwill-hero__intro', '.askwill-lede');
       expect(geometry.lines, `AskWill H1 line count at ${width}px`).toBe(1);
       expect(geometry.headingLeft).toBeGreaterThanOrEqual(geometry.parentLeft - 1);
       expect(geometry.headingRight).toBeLessThanOrEqual(geometry.parentRight + 1);
@@ -320,23 +321,35 @@ test.describe('Wave 2 prelaunch visual authority — route-local H1 measures', (
       await expect(ledes).toHaveCount(2);
       await expect(ledes.nth(0)).toBeVisible();
       await expect(ledes.nth(1)).toBeVisible();
-      const ledeMaxWidths = await ledes.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).maxWidth));
-      expect(ledeMaxWidths).toEqual(['832px', '832px']);
+      const ledeWidths = await ledes.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
+      const sharedWidth = geometry.headingRight - geometry.headingLeft;
+      for (const ledeWidth of ledeWidths) expect(Math.abs(ledeWidth - sharedWidth)).toBeLessThanOrEqual(1);
+      expect(sharedWidth).toBeGreaterThanOrEqual(52 * 16);
+      expect(sharedWidth).toBeLessThanOrEqual(65 * 16);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `AskWill horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
     }
   });
 
-  test('Reporting H1 is exactly two rendered lines at every locked width', async ({ page }, testInfo) => {
+  test('Reporting H1 preserves the approved desktop title split and natural mobile wrap', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Prelaunch line-count authority is Chromium-specific.');
 
-    for (const width of [1440, 1280, 1024, 820]) {
+    for (const width of [1920, 1536, 1440, 1280, 1024, 820]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto('/work/reporting-workflow');
       await page.waitForLoadState('networkidle');
 
       const geometry = await renderedGeometry(page, '.reporting-hero h1', '.reporting-hero', '.reporting-result');
-      expect(geometry.lines, `Reporting H1 line count at ${width}px`).toBe(2);
+      const tail = page.locator('.reporting-title-tail');
+      await expect(tail).toHaveText('Reporting Workflow');
+      if (width > 820) {
+        expect(geometry.lines, `Reporting H1 line count at ${width}px`).toBe(2);
+        await expect(tail).toHaveCSS('display', 'block');
+        await expect(tail).toHaveCSS('white-space', 'nowrap');
+      } else {
+        await expect(tail).toHaveCSS('display', 'inline');
+        await expect(tail).not.toHaveCSS('white-space', 'nowrap');
+      }
       expect(geometry.headingLeft).toBeGreaterThanOrEqual(geometry.parentLeft - 1);
       expect(geometry.headingRight).toBeLessThanOrEqual(geometry.parentRight + 1);
       expect(geometry.followingTop, `Reporting result follows H1 at ${width}px`).toBeGreaterThan(geometry.headingBottom);

@@ -38,7 +38,7 @@ import { calculateCompoundGrowthProjection, selectCompoundGrowthDisplayPoints } 
  const results=[
  {id:'egr',label:'Estimated Growth Ratio',table:1.25,graph:1.65,tsd:1.34,gsd:1.22,max:2.61,unit:'ratio',effect:'b = 0.38, p <.05, d = 0.32',ref:2.61,currency:false},
  {id:'growth-confidence',label:'Growth confidence',table:57.39,graph:67.89,tsd:21.50,gsd:23.98,max:100,unit:'0–100 scale',effect:'b = 10.29, p <.01, d = 0.46',ref:null,currency:false},
- {id:'achievability',label:'Retirement-goal achievability',table:59.19,graph:72.59,tsd:26.34,gsd:23.61,max:100,unit:'0–100 scale',effect:'b = 13.15, p <.001, d = 0.54',ref:null,currency:false},
+ {id:'achievability',label:'Retirement goal achievability',table:59.19,graph:72.59,tsd:26.34,gsd:23.61,max:100,unit:'0–100 scale',effect:'b = 13.15, p <.001, d = 0.54',ref:null,currency:false},
  {id:'planned-contributions',label:'Planned monthly retirement contributions',table:154.92,graph:195.59,tsd:141.79,gsd:144.77,max:250,unit:'CAD per month',effect:'b = 42.46, p = .048, d = 0.28',ref:null,currency:true}
  ];
  const cad2=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:2,maximumFractionDigits:2});const resultList=document.getElementById('result-list');

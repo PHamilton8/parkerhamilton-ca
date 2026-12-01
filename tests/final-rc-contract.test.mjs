@@ -116,8 +116,11 @@ test('Homepage and global ContactBand final source authority remain intact', () 
   assert.match(contact, /min-height:\s*44px/i);
   assert.match(contact, /padding:\s*10px 12px/i);
   assert.match(contact, /gap:\s*8px/i);
-  assert.equal(gitBlob('src/components/layout/ContactBand.astro'), '950a4e5fdc24f7ee31b39dbccd8f55206f9c9b02');
-  assert.match(contact, /mobileEmailLabel = false/);
+  assert.match(contact, /<span>Email me<\/span>/);
+  assert.equal(gitBlob('src/components/layout/ContactBand.astro'), '3bfaf93d57c8de97c602144d4973cbc18f707823');
+  assert.equal([...contact.matchAll(/<span>Email me<\/span>/g)].length, 1);
+  assert.doesNotMatch(contact, /desktop-email-label|mobile-email-label|<span>Email<\/span>/);
+  assert.match(contact, /href=\{`mailto:\$\{site\.email\}`\}/);
   const layout = readText('src/layouts/BaseLayout.astro');
   assert.match(layout, /approvedMobileContact = false/);
   const optedIn = walk(path.join(root, 'src/pages')).filter((p) => p.endsWith('.astro') && /<BaseLayout\b[^>]*\bapprovedMobileContact\b/.test(fs.readFileSync(p, 'utf8')));
@@ -135,6 +138,7 @@ test('Design Day final media and caption timing are release exact', () => {
   assert.match(page, /<video\b[^>]*\bcontrols\b/i);
   assert.match(page, /preload="metadata"/i);
   assert.match(page, /<track\b[^>]*kind="captions"[^>]*src="\/assets\/projects\/design-day\/design-day-working-demo\.vtt"/i);
+  assert.match(page, /<\/video>\s*<p class="sr-only" id="design-video-equivalent">/);
   const vtt = readText('public/assets/projects/design-day/design-day-working-demo.vtt');
   assert.match(vtt, /^WEBVTT/m);
   const end = latestVttCueEnd(vtt);

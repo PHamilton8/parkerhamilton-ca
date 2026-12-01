@@ -5,15 +5,17 @@ import ContactBand from '../../components/layout/ContactBand.astro';
 ---
 
 <BaseLayout approvedMobileContact
-  title="Coast FI / Net Worth Calculator"
-  description="A planning model that connects today's savings, future contributions, and investment growth to retirement targets."
+  title="Coast FI Calculator"
+  description="A four-mode Coast FI calculator showing how early retirement savings allow more time for compound growth to work, reducing future contribution needs."
   canonicalPath="/work/coast-fi"
 >
   <article class="coast-page">
     <header class="case-hero">
       <h1>Coast FI Calculator</h1>
-      <p class="case-hero__premise">This tool models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.</p>
-      <p class="case-hero__lede">I started with a detailed retirement-planning spreadsheet, then audited it and turned the Coast FI part into a simpler four-mode web calculator.</p>
+      <div class="case-hero__copy">
+        <p>This calculator models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.</p>
+        <p>It started as a detailed 41-year retirement spreadsheet. I audited the logic, stripped out the account-specific clutter, and rebuilt the Coast FI core for the web.</p>
+      </div>
     </header>
 
     <section class="coast-explainer" aria-labelledby="coast-explainer-title">
@@ -33,7 +35,7 @@ import ContactBand from '../../components/layout/ContactBand.astro';
       <div class="story-copy">
         <p class="section-kicker">Original model</p>
         <h2 id="origin-title"><span class="origin-title-line">It started as a much</span> <span class="origin-title-line">bigger spreadsheet.</span></h2>
-        <p>I originally built a four-sheet retirement-planning model that tracked contributions every paycheque across 41 years. It handled TFSA and RRSP contribution allocation, modeled RRSP refunds, non-registered investing, FHSA tracking, and annual net worth and Coast FI calculations.</p>
+        <p>I originally built a four-sheet retirement-planning model that tracked contributions every paycheque across 41 years. It handled TFSA and RRSP contribution allocation, modelled RRSP refunds, non-registered investing, FHSA tracking, and annual net worth and Coast FI calculations.</p>
       </div>
 
       <div class="architecture" aria-labelledby="architecture-title">
@@ -78,7 +80,7 @@ import ContactBand from '../../components/layout/ContactBand.astro';
     <section class="story-section testing-section" aria-labelledby="testing-title">
       <div class="section-heading-block">
         <p class="section-kicker">Testing</p>
-        <h2 id="testing-title">Checking the web model</h2>
+        <h2 id="testing-title">Cross-checking the math in Python</h2>
         <p>To check the web calculator independently, I built a separate Python implementation to generate expected outputs, then compared those against the TypeScript engine across 34 normal and edge cases. The tests covered all four calculator modes, zero and negative returns, portfolios already above the Coast threshold, unreachable targets, and invalid inputs. All 34 passed.</p>
       </div>
     </section>
@@ -108,7 +110,7 @@ import ContactBand from '../../components/layout/ContactBand.astro';
     </section>
   </article>
 
-  <ContactBand mobileEmailLabel />
+  <ContactBand />
 </BaseLayout>
 
 <style>
@@ -116,8 +118,12 @@ import ContactBand from '../../components/layout/ContactBand.astro';
   .case-hero, .story-section { max-width: var(--content-main); margin-inline: auto; }
   .case-hero { padding-bottom: clamp(3.5rem, 7vw, 6.5rem); }
   .case-hero h1 { max-width: 64rem; margin: 0; font-size: clamp(3.15rem, 7vw, 6.5rem); line-height: .96; letter-spacing: -.06em; }
-  .case-hero__premise { max-width: 55rem; margin: 1.45rem 0 0; color: var(--color-text); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.38; letter-spacing: -.025em; }
-  .case-hero__lede { max-width: 45rem; margin: 1.35rem 0 0; color: var(--color-muted); font-size: 1.02rem; }
+  .case-hero__copy { max-width: 55rem; margin: 1.45rem 0 0; color: var(--color-text); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.38; letter-spacing: -.025em; }
+  .case-hero__copy > :global(p) { margin: 0; }
+  .case-hero__copy > :global(p + p) { margin-top: 1.35rem; }
+  @media (width > 61.25rem) {
+    .case-hero__copy { max-width: 60rem; }
+  }
   .calculator-stage { max-width: var(--content-main); margin: 0 auto clamp(6rem, 10vw, 9rem); }
   .section-kicker { margin: 0 0 .8rem; color: var(--color-teal); font-size: var(--text-xs); font-weight: 820; letter-spacing: .13em; text-transform: uppercase; }
   .story-section { padding-block: clamp(4.5rem, 8vw, 7rem); border-top: 1px solid var(--color-line); }

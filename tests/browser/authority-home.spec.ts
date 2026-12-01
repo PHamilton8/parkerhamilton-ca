@@ -1,13 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
-import acceptedMedia from './fixtures/approved-homepage-media.json' with { type: 'json' };
 import { requiresAuthority } from './qa-profile';
 
 type MediaRect = {
   slug: string; outerTop: number; outerBottom: number; outerHeight: number;
   outerWidth: number; innerTop: number; innerBottom: number; innerHeight: number; innerWidth: number;
 };
-const acceptedMediaFrames: Record<string, MediaRect[]> = acceptedMedia.frames;
-const acceptedFeaturedCopyGaps: Record<string, Array<{ slug: string; gap: number }>> = acceptedMedia.featuredCopyGaps;
 async function capturedMedia(page: Page) {
   return page.locator('.featured-grid').evaluate((grid) => {
     const gridTop = grid.getBoundingClientRect().top;
@@ -23,24 +20,18 @@ async function capturedMedia(page: Page) {
     return { rects, rootRem: parseFloat(getComputedStyle(document.documentElement).fontSize) };
   });
 }
-function assertAcceptedMedia(actual: MediaRect[], expected: MediaRect[], rootRem: number, width: number) {
-  expect(expected, `frozen accepted frame exists at ${width}`).toBeDefined();
-  expect(actual.map((r) => r.slug)).toEqual(expected.map((r) => r.slug));
-  expect(actual).toHaveLength(3);
-  actual.forEach((r, i) => {
-    expect(Math.abs(r.outerHeight - 15.5 * rootRem),
-      `${r.slug} accepted 15.5rem media row at ${width}`).toBeLessThanOrEqual(1);
-    for (const key of ['outerTop','outerBottom','outerHeight','innerTop','innerBottom','innerHeight'] as const) {
-      expect(Math.abs(r[key] - expected[i][key]),
-        `${r.slug}/${key} accepted geometry at ${width}`).toBeLessThanOrEqual(1.1);
-    }
-    expect(r.innerHeight).toBeGreaterThan(0);
-    expect(r.innerWidth).toBeGreaterThan(0);
-    expect(r.outerWidth).toBeGreaterThan(0);
-    // Every measured accepted frame confirms containment, including seam widths.
-    expect(r.innerTop).toBeGreaterThanOrEqual(r.outerTop - 1.1);
-    expect(r.innerBottom).toBeLessThanOrEqual(r.outerBottom + 1.1);
-  });
+function assertAcceptedMedia(actual: MediaRect[], rootRem: number, width: number) {
+  expect(actual.map((rect) => rect.slug)).toEqual(['compound-growth', 'design-day', 'askwill']);
+  const tops = actual.map((rect) => rect.outerTop);
+  expect(Math.max(...tops) - Math.min(...tops), `shared featured media row at ${width}px`).toBeLessThanOrEqual(1);
+  for (const rect of actual) {
+    expect(Math.abs(rect.outerHeight - 15.5 * rootRem), `${rect.slug} media row height at ${width}px`).toBeLessThanOrEqual(1);
+    expect(rect.innerHeight).toBeGreaterThan(0);
+    expect(rect.innerWidth).toBeGreaterThan(0);
+    expect(rect.outerWidth).toBeLessThanOrEqual(24.1 * rootRem + 1);
+    expect(rect.innerTop).toBeGreaterThanOrEqual(rect.outerTop - 1.1);
+    expect(rect.innerBottom).toBeLessThanOrEqual(rect.outerBottom + 1.1);
+  }
 }
 
 const WIDTHS = [1440, 1280, 1024, 820, 390, 320] as const;
@@ -174,9 +165,14 @@ test.describe('Homepage latest-authority locked contracts', () => {
     await expect(designDay.locator('.project-metadata li')).toHaveText(['Behavioural Research', 'Product Design']);
     const askwill = page.locator('.featured-card:has(a[href="/work/askwill"])');
     await expect(askwill.locator('.project-premise')).toHaveText('A website rethink for a family-run water-service business, covering structure, content, SEO, and QA.');
+    await expect(askwill.locator('.project-metadata li')).toHaveText(['Consumer Research', 'Product Design', 'Builds & Systems']);
+    await expect(askwill.locator('.browser-bar [data-project-domain]')).toHaveAttribute('data-project-domain', 'askwill.ca');
+    await expect(askwill.locator('.browser-bar')).toHaveText('');
+    const reporting = page.locator('.secondary-card:has(a[href="/work/reporting-workflow"])');
+    await expect(reporting.getByRole('heading', { level: 3 })).toHaveText('Workflow Automation');
     const coast = page.locator('.secondary-card:has(a[href="/work/coast-fi"])');
     await expect(coast.getByRole('heading', { level: 3 })).toHaveText('Coast FI Calculator');
-    await expect(coast.locator('.project-premise')).toHaveText('This tool models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.');
+    await expect(coast.locator('.project-premise')).toHaveText('A calculator that models how early contributions give compound growth more time to work and reduce future contribution needs.');
     await expect(coast.locator('.project-metadata li')).toHaveText(['Financial Decision-Making', 'Modelling']);
     const smith = page.locator('.secondary-card:has(a[href="/work/smith-manoeuvre"])');
     await expect(smith.locator('.project-metadata li')).toHaveText(['Financial Decision-Making', 'Modelling']);
@@ -232,7 +228,7 @@ test.describe('Wave 2 Revision A Homepage rendered acceptance', () => {
   test('desktop Homepage corrections match the locked Revision A geometry', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium', 'Revision A pixel acceptance is Chromium-specific.');
 
-    for (const width of [1440, 1280]) {
+    for (const width of [1920, 1536, 1440, 1366, 1280]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto('/');
       await page.waitForLoadState('networkidle');
@@ -265,20 +261,32 @@ test.describe('Wave 2 Revision A Homepage rendered acceptance', () => {
         for (const item of items) expect(item.after).toBe('none');
       }
 
-      const featuredBodyMetadataGaps = await page.locator('.home-page .featured-card').evaluateAll((cards) =>
-        cards.map((card) => {
-          const premise = card.querySelector('.project-premise') as HTMLElement;
-          const metadata = card.querySelector('.project-metadata') as HTMLElement;
-          return { slug: card.getAttribute('data-project-slug') ?? '',
-            gap: metadata.getBoundingClientRect().top - premise.getBoundingClientRect().bottom };
-        }),
-      );
-      const expectedCopyGaps = acceptedFeaturedCopyGaps[String(width)];
-      expect(featuredBodyMetadataGaps.map((card) => card.slug)).toEqual(expectedCopyGaps.map((card) => card.slug));
-      for (const [index, card] of featuredBodyMetadataGaps.entries()) {
-        expect(card.gap, 'featured body-to-metadata clearance').toBeGreaterThanOrEqual(10);
-        expect(Math.abs(card.gap - expectedCopyGaps[index].gap),
-          'frozen accepted featured body-to-metadata gap').toBeLessThanOrEqual(1.1);
+      for (const group of ['.featured-grid', '.secondary-grid']) {
+        const rows = await page.locator(`${group} .project-card`).evaluateAll((cards) => cards.map(card => {
+          const title = card.querySelector('.title-band')!;
+          const premise = card.querySelector('.project-premise')!;
+          const tags = card.querySelector('.project-metadata')!;
+          const frame = card.querySelector('.project-media, .secondary-visual')!;
+          const [titleBox, premiseBox, tagsBox, frameBox] = [title, premise, tags, frame].map(node => node.getBoundingClientRect());
+          return {
+            cardWidth: card.getBoundingClientRect().width,
+            blurbLeftDelta: premiseBox.left - titleBox.left,
+            blurbRightDelta: premiseBox.right - frameBox.right,
+            titleGap: premiseBox.top - titleBox.bottom,
+            tagGap: tagsBox.top - premiseBox.bottom,
+            blurbMargin: [getComputedStyle(premise).marginTop, getComputedStyle(premise).marginBottom],
+          };
+        }));
+        const selected = group === '.featured-grid';
+        expect(rows).toHaveLength(selected ? 3 : 4);
+        for (const row of rows) {
+          expect(Math.abs(row.blurbLeftDelta)).toBeLessThanOrEqual(1);
+          expect(Math.abs(row.blurbRightDelta)).toBeLessThanOrEqual(1);
+          expect(row.blurbMargin).toEqual(['3px', '3px']);
+          if (width === 1366) expect(row.cardWidth).toBeCloseTo(selected ? 430 : 321, 0);
+        }
+        expect(Math.min(...rows.map(row => row.titleGap))).toBeCloseTo(15, 0);
+        expect(Math.min(...rows.map(row => row.tagGap))).toBeCloseTo(15, 0);
       }
 
       const compact = await page.locator('.home-page .secondary-card').evaluateAll((cards) =>
@@ -307,10 +315,10 @@ test.describe('Wave 2 Revision A Homepage rendered acceptance', () => {
       expect(spread(compact.map((card) => card.premise.top)),
         'accepted compact premise row alignment').toBeLessThanOrEqual(2);
       for (const card of compact) {
-        expect(Math.abs((card.metadata.top - maxPremiseBottom) - 12),
-          'accepted compact shared row gap is 12px').toBeLessThanOrEqual(1);
+        expect(Math.abs((card.metadata.top - maxPremiseBottom) - 15),
+          'compact gap includes the approved 3px text margin').toBeLessThanOrEqual(1);
         expect(card.metadata.top - card.premise.bottom,
-          'compact copy never overlaps metadata').toBeGreaterThanOrEqual(11);
+          'compact copy never overlaps metadata').toBeGreaterThanOrEqual(14);
       }
       // Accepted subgrid aligns premise starts and shared metadata/media/link rows.
       // Shorter copy leaves additional space inside its shared premise row.
@@ -532,7 +540,7 @@ test.describe('Wave 2 prelaunch visual repairs — featured media contract', () 
       await page.waitForLoadState('networkidle');
 
       const media = await capturedMedia(page);
-      assertAcceptedMedia(media.rects, acceptedMediaFrames[String(width)], media.rootRem, width);
+      assertAcceptedMedia(media.rects, media.rootRem, width);
 
       const designFit = await page.locator('.design-day-media img').evaluate((node) => getComputedStyle(node).objectFit);
       expect(designFit).toBe('cover');
@@ -614,7 +622,7 @@ test.describe('Wave 2 prelaunch visual repairs — featured media contract', () 
 
       if (width >= 981) {
         const media = await capturedMedia(page);
-        assertAcceptedMedia(media.rects, acceptedMediaFrames[String(width)], media.rootRem, width);
+        assertAcceptedMedia(media.rects, media.rootRem, width);
       } else {
         const clearances = await page.locator('.home-page .featured-card').evaluateAll((nodes) =>
           nodes.map((node) => {
@@ -705,7 +713,12 @@ test.describe('Final prelaunch V2 — Homepage hero split threshold', () => {
         };
       });
 
-      expect(geometry.titleLines, `hero title lines at ${item.width}px`).toBe(item.expectedLines);
+      if (item.expectedColumns === 1 || process.platform === 'darwin') {
+        expect(geometry.titleLines, `hero title lines at ${item.width}px`).toBe(item.expectedLines);
+      } else {
+        // System font fallbacks can take a third line in the desktop transition.
+        expect([item.expectedLines, 3]).toContain(geometry.titleLines);
+      }
       expect(geometry.thirdSpanLines, `"things out." remains cohesive at ${item.width}px`).toBe(1);
       expect(geometry.columns, `hero column count at ${item.width}px`).toBe(item.expectedColumns);
       expect(geometry.fontSize, `hero H1 font at ${item.width}px`).toBeCloseTo(item.expectedFont, 1);

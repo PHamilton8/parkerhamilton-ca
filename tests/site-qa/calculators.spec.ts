@@ -9,7 +9,7 @@ test('Compound Growth calculator, keyboard tabs and chart points', async ({ page
   await fixedTabs.nth(1).focus();
   await page.keyboard.press('Home');
   await expect(fixedTabs.first()).toBeFocused();
-  await expect(fixed.getByRole('table')).toBeVisible();
+  await expect(fixed.getByRole('table', { name: 'Fixed projection values' })).toBeVisible();
   await audit('fixed data table');
   await page.keyboard.press('End');
   await expect(fixedTabs.nth(1)).toBeFocused();
@@ -52,7 +52,7 @@ test('Compound Growth calculator, keyboard tabs and chart points', async ({ page
   await expect(balance).not.toHaveText(original);
   await expect(page.locator('[data-summary-contributions]')).toHaveText('$96,000');
 
-  const table = page.locator('[data-explorer-table]');
+  const table = page.getByRole('table', { name: 'Exploratory projection values', includeHidden: true });
   await start.fill('30');
   await retirement.fill('60');
   await annualReturn.fill('0');
@@ -82,6 +82,16 @@ test('Compound Growth calculator, keyboard tabs and chart points', async ({ page
   await expect(retirement).not.toHaveAttribute('aria-invalid');
   await expect(balance).toHaveText('$84,000');
   await expect(chart.locator('path')).toHaveCount(2);
+  const assumptions = page.locator('.cg-assumptions');
+  const summary = assumptions.locator('summary');
+  await expect(summary).toHaveText('Model assumptions');
+  await expect(assumptions).not.toHaveAttribute('open');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(assumptions).toHaveAttribute('open');
+  await expect(assumptions.getByText(/starting invested balance is fixed at/)).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(assumptions).not.toHaveAttribute('open');
   await assertReflow(page);
 });
 

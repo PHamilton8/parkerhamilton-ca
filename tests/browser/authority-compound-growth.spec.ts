@@ -38,7 +38,7 @@ test.describe('Compound Growth final monthly-simulator contracts', () => {
 
   test('simulator is the final monthly model: $0 start, $100/month, 8%, and monthly contribution dynamics', async ({ page }) => {
     await open(page);
-    await expect(page.getByRole('heading', { name: 'Create your own compound-growth scenarios', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Examine your own compound growth scenarios', exact: true })).toBeVisible();
     await expect(page.getByText('Illustrative projection only. It does not model fees, taxes, inflation, return volatility, or changes in contributions.', { exact: true })).toBeVisible();
     await expect(page.locator('#cg-monthly-contribution')).toHaveValue('100');
     await expect(page.locator('#cg-annual-return')).toHaveValue('8');
@@ -244,7 +244,7 @@ test.describe('Wave 2 Revision A Compound Growth rendered acceptance', () => {
 
       const instruction = page.locator('.cg-explorer-instruction');
       await expect(instruction).toHaveText(
-        'Change the assumptions, then view the same results as a table or line graph.',
+        'Choose your assumptions, then view the same results as a table or line graph.',
       );
       const instructionGeometry = await instruction.evaluate((node) => {
         const style = getComputedStyle(node);

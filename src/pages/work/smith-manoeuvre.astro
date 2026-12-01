@@ -4,7 +4,7 @@ import ContactBand from '../../components/layout/ContactBand.astro';
 import SmithManoeuvreCalculator from '../../components/calculators/SmithManoeuvreCalculator.astro';
 
 const title = 'Smith Manoeuvre Model';
-const description = 'A calculator for comparing leveraged and non-leveraged investing outcomes under different debt, investment, and tax assumptions.';
+const description = 'Interactive Canadian Smith Manoeuvre calculator comparing leveraged debt conversion against an equal-cash non-leveraged baseline.';
 ---
 
 <BaseLayout approvedMobileContact title={title} description={description} canonicalPath="/work/smith-manoeuvre">
@@ -12,7 +12,7 @@ const description = 'A calculator for comparing leveraged and non-leveraged inve
     <header class="smith-hero page-shell">
       <div class="smith-hero-copy">
         <h1>{title}</h1>
-        <p class="hero-dek">I built the model to compare a Smith Manoeuvre investing strategy with a non-leveraged alternative, then kept refining it to better estimate how the incremental benefits and costs change under different assumptions.</p>
+        <p class="hero-dek">Most Smith Manoeuvre calculators skew the comparison by ignoring where extra cash goes. I built this model to compare the strategy against a fair, equal-cash non-leveraged baseline across different mortgage, borrowing, return, and tax assumptions.</p>
       </div>
 
     </header>
@@ -75,9 +75,9 @@ const description = 'A calculator for comparing leveraged and non-leveraged inve
         <summary>Calculation assumptions</summary>
         <ul>
           <li>Mortgage payments use the Canadian fixed-rate semi-annual convention.</li>
-          <li>HELOC interest is modeled monthly on the opening balance.</li>
+          <li>HELOC interest is modelled monthly on the opening balance.</li>
           <li>New HELOC borrowing is limited by actual principal reduction and available revolving room.</li>
-          <li>The illustrative tax-offset proxy assumes 100% of modeled HELOC interest is eligible and applies the marginal tax-rate proxy. That is a modeling assumption, not a determination of actual tax eligibility.</li>
+          <li>The illustrative tax-offset proxy assumes 100% of modelled HELOC interest is eligible and applies the marginal tax-rate proxy. That is a modelling assumption, not a determination of actual tax eligibility.</li>
         </ul>
       </details>
     </section>
@@ -91,12 +91,12 @@ const description = 'A calculator for comparing leveraged and non-leveraged inve
       <div class="reading-copy reading-copy--single">
         <p>The model holds the home value, borrowing rates, and investment return constant within each scenario. It simplifies HELOC interest and tax treatment and does not model fees, full tax rules, lender-specific products, or market volatility.</p>
         <p>Actual borrowing availability and interest deductibility depend on individual circumstances, lender terms, and current rules. Borrowing to invest also increases exposure to both market losses and changes in borrowing costs.</p>
-        <p><strong>Educational scenario model only. Not financial, tax, legal, or lending advice.</strong></p>
+        <p><strong>This is an educational scenario model only! This isn't financial, tax, legal, or lending advice.</strong></p>
       </div>
       <details class="assumption-details">
         <summary>Detailed assumptions and limitations</summary>
         <div class="detail-grid">
-          <div><h3>Tax</h3><p>The estimated tax offset is only an illustration. The public UI fixes the model assumption at 100% of modeled HELOC interest eligible before applying the marginal tax-rate proxy. Actual deductibility depends on the use and tracing of borrowed funds, income-earning purpose, legal obligations, record keeping, and other tax rules. This calculator does not determine tax eligibility.</p></div>
+          <div><h3>Tax</h3><p>The estimated tax offset is only an illustration. The public UI fixes the model assumption at 100% of modelled HELOC interest eligible before applying the marginal tax-rate proxy. Actual deductibility depends on the use and tracing of borrowed funds, income-earning purpose, legal obligations, record keeping, and other tax rules. This calculator does not determine tax eligibility.</p></div>
           <div><h3>Lending</h3><p>The educational model uses simplified borrowing boundaries. Actual HELOC limits, combined-loan rules, underwriting, payments, and readvancement behaviour depend on the lender and current requirements.</p></div>
           <div><h3>Mortgage mechanics</h3><p>The mortgage calculation is a standardized monthly illustration. Actual payment timing, prepayment privileges, variable-rate mechanics, fees, and lender calculations may differ.</p></div>
           <div><h3>Investment risk</h3><p>Borrowing to invest increases exposure to both market losses and interest-rate changes. Returns are uncertain, borrowing costs can rise, and investments can underperform borrowing costs for long periods.</p></div>
@@ -115,7 +115,7 @@ const description = 'A calculator for comparing leveraged and non-leveraged inve
       </div>
     </section>
   </article>
-  <ContactBand mobileEmailLabel />
+  <ContactBand />
 </BaseLayout>
 
 <style>
@@ -211,4 +211,7 @@ const description = 'A calculator for comparing leveraged and non-leveraged inve
   @media (max-width: 56rem) { .smith-hero { padding-top: 3.5rem; } }
   @media (max-width: 44rem) { .cash-divider { display: grid; place-items: center; min-height: 1.8rem; color: #9bd7d0; font-size: 1.55rem; line-height: 1; padding: .05rem 0; } }
   @media (max-width: 35rem) { .smith-hero { padding-block: 3.1rem 4rem; } .calculator-section { padding-top: 4rem; } }
+  @media (width > 56rem) {
+    .workbook-inner > div > p:last-child { margin-bottom: 0; }
+  }
 </style>

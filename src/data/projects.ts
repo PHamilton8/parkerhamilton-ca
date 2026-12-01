@@ -1,10 +1,12 @@
 export const projectTags = [
   'Behavioural Research',
+  'Consumer Research',
   'Financial Decision-Making',
   'Product Design',
   'Automation',
   'Modelling',
   'Builds and Systems',
+  'Builds & Systems',
 ] as const;
 
 export type ProjectTag = (typeof projectTags)[number];
@@ -73,7 +75,7 @@ export const projects: Project[] = [
     route: '/work/grocery-automation',
     title: 'Grocery Automation',
     kicker: '',
-    premise: 'To automate a recurring task at work, I built a Python workflow that turns weekly flyer data into menu options and grocery lists.',
+    premise: 'To automate a recurring task at work, I built a Python and Gemini API workflow that turns weekly flyer data into menu options and grocery lists.',
     tags: ['Automation', 'Builds and Systems'],
     featured: false,
     usesSharedShell: false,
@@ -85,7 +87,7 @@ export const projects: Project[] = [
     route: '/work/reporting-workflow',
     title: 'Automating a Reporting Workflow',
     kicker: '',
-    premise: 'An Excel/VBA workflow redesign that reduced a recurring reporting process from 45+ minutes to < 10.',
+    premise: 'An Excel/VBA workflow redesign that reduced a recurring reporting process for a 12-person team from 45+ minutes to under 10 minutes.',
     tags: ['Automation', 'Builds and Systems'],
     featured: false,
     usesSharedShell: false,

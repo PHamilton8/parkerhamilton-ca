@@ -4,9 +4,13 @@ import ProjectMetadata from './ProjectMetadata.astro';
 interface Props { project: Project }
 const { project } = Astro.props;
 const mediaPath = `/assets/projects/${project.slug}/${project.mediaKind === 'reporting' ? 'workflow' : project.mediaKind}.svg`;
-const homepageTitle = project.slug === 'coast-fi' ? 'Coast FI Calculator' : project.title;
+const homepageTitles: Record<string, string> = {
+  'reporting-workflow': 'Workflow Automation',
+  'coast-fi': 'Coast FI Calculator',
+};
+const homepageTitle = homepageTitles[project.slug] ?? project.title;
 const homepagePremise = project.slug === 'coast-fi'
-  ? "This tool models how early retirement contributions can give compound growth more time to work and reduce future contribution needs."
+  ? "A calculator that models how early contributions give compound growth more time to work and reduce future contribution needs."
   : project.premise;
 const homepageTags = (project.slug === 'smith-manoeuvre' || project.slug === 'coast-fi')
   ? project.tags.filter((tag) => tag !== 'Builds and Systems')

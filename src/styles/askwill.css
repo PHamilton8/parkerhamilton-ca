@@ -406,3 +406,25 @@
 .askwill-reasoning-bridge--single{border-left:0;padding-left:0}
 .askwill-reasoning-bridge--single .askwill-section--lessons{padding-inline:0}
 }
+
+.askwill-hero__intro {
+  width: fit-content;
+  min-width: min(100%, 52rem);
+  max-width: min(100%, 65rem);
+}
+.askwill-hero__intro > .askwill-lede {
+  contain: inline-size;
+  max-width: none;
+}
+.askwill-hero h1 + .askwill-lede { margin-top: 2.55rem; }
+.askwill-hero .askwill-lede + .askwill-lede { margin-top: .85rem; }
+
+@media (width > 55rem) {
+  .askwill-proof--approved {
+    grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr) repeat(2, minmax(0, 1fr));
+  }
+  .askwill-proof--approved > div:nth-child(2) span {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
