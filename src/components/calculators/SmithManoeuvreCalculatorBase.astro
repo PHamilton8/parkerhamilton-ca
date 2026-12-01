@@ -274,6 +274,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
     const errorFor = (field: FieldName) => root.querySelector<HTMLElement>(`[data-error-for="${field}"]`)!;
     const warningFor = (field: FieldName) => root.querySelector<HTMLElement>(`[data-warning-for="${field}"]`)!;
     const status = root.querySelector<HTMLElement>('[data-smith-status]')!;
+    const results = root.querySelector<HTMLElement>('.smith-results')!;
 
     const friendlyErrors: Record<FieldName, string> = {
       homeValue: 'Enter a home value greater than $0.',
@@ -447,6 +448,8 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
       }
     }
 
+    const fieldValues = () => fieldNames.map((field) => inputFor(field).value);
+    let submittedValues = fieldValues();
     let currentResult = runSmithScenario({ ...SMITH_DEFAULT_INPUTS, deductibleInterestAssumption: 1 });
     function renderResult(result: SmithResult) {
       currentResult = result;
@@ -473,6 +476,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
     }
 
     function calculate() {
+      results.setAttribute('data-stale', '');
       clearFeedback();
       const inputs = readInputs();
       if (!inputs) {
@@ -482,6 +486,8 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
       try {
         const result = runSmithScenario(inputs);
         renderResult(result);
+        submittedValues = fieldValues();
+        results.removeAttribute('data-stale');
         status.textContent = 'Scenario updated.';
       } catch (error) {
         if (error instanceof SmithComputationLimitError) {
@@ -503,8 +509,17 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
 
     root.querySelector<HTMLButtonElement>('[data-update-scenario]')!.addEventListener('click', calculate);
     root.querySelector<HTMLButtonElement>('[data-reset-defaults]')!.addEventListener('click', resetDefaults);
+    const markStale = () => {
+      if (fieldValues().some((value, index) => value !== submittedValues[index])) {
+        results.setAttribute('data-stale', '');
+        status.textContent = '';
+      }
+    };
     for (const field of fieldNames) {
-      inputFor(field).addEventListener('keydown', (event) => {
+      const input = inputFor(field);
+      input.addEventListener('input', markStale);
+      input.addEventListener('change', markStale);
+      input.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {
           event.preventDefault();
           calculate();
@@ -574,6 +589,7 @@ const defaultHorizon = SMITH_DEFAULT_INPUTS.horizonYears;
 
   .smith-input-panel { padding: clamp(1.15rem, 2vw, 1.5rem); }
   .smith-results { padding: clamp(1.25rem, 2.4vw, 1.8rem); }
+  .smith-results[data-stale] { visibility: hidden; }
 
   .smith-panel-heading,
   .smith-results-header,

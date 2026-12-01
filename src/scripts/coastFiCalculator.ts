@@ -493,7 +493,8 @@
         input.removeAttribute('aria-invalid');
       });
     });
-    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => {
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    resetButton.addEventListener('click', () => {
       inputs.currentAge.value = examples.currentAge;
       inputs.retirementAge.value = examples.retirementAge;
       inputs.currentPortfolio.value = examples.currentPortfolio;
@@ -513,4 +514,7 @@
     });
     syncModeVisibility();
     runCalculation();
+    // Leave native submission disabled until the local calculator is ready to intercept it.
+    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+    resetButton.disabled = false;
   }

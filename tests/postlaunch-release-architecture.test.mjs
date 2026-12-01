@@ -160,6 +160,48 @@ test('rollback request keeps the message and excludes unsupported deployment ann
   });
 });
 
+test('sparse deployment POST receipts are verified with one exact, read-only lookup', async t => {
+  await withMockDeployment(t, async ({ versionId, calls }) => {
+    const deploymentId = '22222222-2222-4222-8222-222222222222';
+    const response = (result) => new Response(JSON.stringify({ success: true, result }));
+    for (const [accepted, returnedId, returnedVersions] of [
+      [true, deploymentId, [{ version_id: versionId, percentage: 100 }]],
+      [false, '33333333-3333-4333-8333-333333333333', [{ version_id: versionId, percentage: 100 }]],
+      [false, deploymentId, [{ version_id: '33333333-3333-4333-8333-333333333333', percentage: 100 }]],
+      [false, deploymentId, [{ version_id: versionId, percentage: 90 }]],
+      [false, deploymentId, []],
+    ]) {
+      calls.length = 0;
+      const responses = [
+        response({ id: deploymentId }),
+        response({ id: returnedId, versions: returnedVersions }),
+      ];
+      await withMockFetch(async (url, options) => {
+        calls.push({ url, options });
+        return responses.shift();
+      }, async () => {
+        const activation = activateVersion(versionId, 'Synthetic sparse receipt');
+        if (accepted) {
+          await activation;
+        } else {
+          await assert.rejects(activation);
+        }
+      });
+      assert.equal(calls.length, 2);
+      assert.equal(calls[0].options.method, 'POST');
+      assert.equal(calls[1].url, calls[0].url + '/' + deploymentId);
+      assert.equal(calls[1].options.method ?? 'GET', 'GET');
+    }
+  });
+});
+
+test('promotion only runs smoke after checking the active deployment receipt, and only rolls back a failed smoke', () => {
+  assert.match(promote, /assert-active-version .release-production\/production-after\.json "\$VERSION_ID" .release-production\/promotion\.json/);
+  assert.match(promote, /Roll back exactly if live smoke fails\n\s+if: steps\.smoke\.outcome == 'failure'/);
+  assert.match(promote, /Write durable GitHub production release record\n\s+if: steps\.smoke\.outcome == 'success'/);
+  assert.match(promote, /Create production Git tag and GitHub Release\n\s+if: steps\.smoke\.outcome == 'success'/);
+});
+
 test('fetchJson returns successful JSON unchanged', { concurrency: false }, async () => {
   const expected = { success: true, result: { id: 'ok' } };
   await withMockFetch(

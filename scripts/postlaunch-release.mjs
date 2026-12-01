@@ -421,12 +421,22 @@ export async function activateVersion(versionId, message, beforeDispatch) {
     }),
   }, beforeDispatch);
   assert.equal(body.success, true, 'Cloudflare exact-version deployment must succeed');
-  assert.match(body.result?.id ?? '', UUID, 'Deployment UUID required');
-  const versions = body.result?.versions ?? [];
+  const deploymentId = body.result?.id;
+  assert.match(deploymentId ?? '', UUID, 'Deployment UUID required');
+  let deployment = body.result;
+  if (deployment.versions == null || (Array.isArray(deployment.versions) && deployment.versions.length === 0)) {
+    // Cloudflare can return the new ID before including allocation details in the POST receipt.
+    const verified = await fetchJson(url + '/' + deploymentId, { headers: cloudflareHeaders() });
+    assert.equal(verified.success, true, 'Cloudflare deployment readback must succeed');
+    assert.equal(verified.result?.id, deploymentId, 'Deployment readback must match the POST receipt');
+    deployment = verified.result;
+  }
+  const versions = deployment.versions;
+  assert.ok(Array.isArray(versions), 'Deployment must include its version allocations');
   assert.equal(versions.length, 1, 'Exact-version promotion must create a single-version deployment');
   assert.equal(versions[0].version_id ?? versions[0].id, versionId);
   assert.equal(Number(versions[0].percentage), 100);
-  json({ deploymentId: body.result.id, versionId, percentage: 100, createdOn: body.result.created_on ?? null });
+  json({ deploymentId, versionId, percentage: 100, createdOn: deployment.created_on ?? null });
 }
 // Candidate promotion has a final deadline check. Emergency recovery uses activateVersion directly.
 export async function promoteCandidateVersion(versionId, message, checkApproval = () => { throw new Error('Legacy exception promotion is disabled'); }) {
@@ -453,9 +463,14 @@ function singleActiveVersion(snapshotFile) {
   assert.match(versionId ?? '', UUID);
   json({ deploymentId: snapshot.deploymentId, versionId });
 }
-function assertActiveVersion(snapshotFile, versionId) {
+function assertActiveVersion(snapshotFile, versionId, receiptFile) {
   assert.match(versionId, UUID);
   const snapshot = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
+  if (receiptFile) {
+    const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
+    assert.match(receipt.deploymentId ?? '', UUID, 'Deployment receipt UUID required');
+    assert.equal(snapshot.deploymentId, receipt.deploymentId, 'Active deployment must match the verified promotion receipt');
+  }
   assert.equal(snapshot.versions.length, 1, 'Post-deployment production must have one active version');
   assert.equal(snapshot.versions[0].versionId, versionId, 'Active production version must equal the requested exact version');
   assert.equal(Number(snapshot.versions[0].percentage), 100, 'Exact version must receive 100% traffic');
@@ -541,7 +556,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     singleActiveVersion(args[0]);
     break;
   case 'assert-active-version':
-    assertActiveVersion(args[0], args[1]);
+    assertActiveVersion(args[0], args[1], args[2]);
     break;
   case 'make-candidate-manifest':
     makeCandidateManifest(args);
