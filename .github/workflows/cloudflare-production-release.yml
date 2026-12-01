@@ -121,7 +121,7 @@ jobs:
       - name: Verify Cloudflare reports that exact version live
         env:
           VERSION_ID: ${{ steps.manifest.outputs.version_id }}
-        run: bash scripts/release-node.sh scripts/postlaunch-release.mjs assert-active-version .release-production/production-after.json "$VERSION_ID" > .release-production/active-version.json
+        run: bash scripts/release-node.sh scripts/postlaunch-release.mjs assert-active-version .release-production/production-after.json "$VERSION_ID" .release-production/promotion.json > .release-production/active-version.json
 
       - name: Focused live production smoke
         id: smoke
@@ -129,7 +129,7 @@ jobs:
         run: bash scripts/release-node.sh scripts/postlaunch-release.mjs production-smoke > .release-production/live-smoke.json
 
       - name: Roll back exactly if live smoke fails
-        if: steps.smoke.outcome != 'success'
+        if: steps.smoke.outcome == 'failure'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -170,7 +170,7 @@ jobs:
           retention-days: 90
 
       - name: Fail after verified rollback
-        if: steps.smoke.outcome != 'success'
+        if: steps.smoke.outcome == 'failure'
         run: |
           echo "Live smoke failed; exact prior production version was restored and re-smoked."
           exit 1

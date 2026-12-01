@@ -53,7 +53,51 @@ import { calculateCompoundGrowthProjection, selectCompoundGrowthDisplayPoints } 
  function renderTable(points){tbody.innerHTML=points.map(q=>`<tr><th scope="row" data-label="Age">${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}</th><td data-label="Years invested">${Number.isInteger(q.yearsInvested)?q.yearsInvested:q.yearsInvested.toFixed(1)}</td><td data-label="Cumulative contributions">${cad0.format(q.cumulativeContributions)}</td><td data-label="Projected account balance">${cad0.format(q.projectedBalance)}</td></tr>`).join('');a11y.innerHTML=`<table><caption>Exploratory monthly-model values available while the graph is selected</caption><thead><tr><th scope="col">Age</th><th scope="col">Years invested</th><th scope="col">Cumulative contributions</th><th scope="col">Projected account balance</th></tr></thead><tbody>${points.map(q=>`<tr><th scope="row">${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}</th><td>${Number.isInteger(q.yearsInvested)?q.yearsInvested:q.yearsInvested.toFixed(1)}</td><td>${cad0.format(q.cumulativeContributions)}</td><td>${cad0.format(q.projectedBalance)}</td></tr>`).join('')}</tbody></table>`}
  function niceMax(v){if(v<=0)return 1000;const padded=v*1.08,mag=10**Math.floor(Math.log10(padded)),norm=padded/mag,step=norm<=2?.5:norm<=5?1:2;return Math.ceil(norm/step)*step*mag}
  function renderChart(projection,displayPts){const points=projection.monthlyPoints;if(!points.length)return;const width=760,height=340,left=72,right=34,top=26,bottom=48,minAge=projection.input.startingAge,maxAge=projection.input.retirementAge,yMax=niceMax(Math.max(...points.map(q=>q.projectedBalance))),xx=a=>left+((a-minAge)/Math.max(1,maxAge-minAge))*(width-left-right),yyy=v=>top+(1-v/yMax)*(height-top-bottom),ticks=[0,yMax/3,2*yMax/3,yMax],tickLabel=v=>v===0?'$0':v>=1e6?'$'+(v/1e6).toFixed(v%1e6===0?0:1)+'m':'$'+Math.round(v/1000)+'k',pathFor=(key)=>points.map((q,i)=>`${i?'L':'M'}${xx(q.age).toFixed(2)},${yyy(q[key]).toFixed(2)}`).join(' ');exChart.innerHTML=`<title>Exploratory monthly-contribution projection</title><desc>Generated monthly values for cumulative contributions and projected account balance from age ${minAge} to ${maxAge}; markers are shown at five-year intervals.</desc>${ticks.map(t=>`<line class="cg-grid" x1="${left}" y1="${yyy(t)}" x2="${width-right}" y2="${yyy(t)}"></line><text class="cg-axis-label" x="${left-12}" y="${yyy(t)+4}" text-anchor="end">${tickLabel(t)}</text>`).join('')}<line class="cg-axis" x1="${left}" y1="${top}" x2="${left}" y2="${height-bottom}"></line><line class="cg-axis" x1="${left}" y1="${height-bottom}" x2="${width-right}" y2="${height-bottom}"></line>${displayPts.map(q=>`<text class="cg-axis-label" x="${xx(q.age)}" y="${height-bottom+25}" text-anchor="middle">${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}</text>`).join('')}<path class="cg-series cg-series--balance" d="${pathFor('projectedBalance')}"></path><path class="cg-series cg-series--contributions" d="${pathFor('cumulativeContributions')}"></path>${displayPts.map(q=>`<circle class="cg-point cg-point--balance cg-explorer-point" cx="${xx(q.age)}" cy="${yyy(q.projectedBalance)}" r="5" tabindex="0" role="button" aria-label="Age ${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}, projected balance ${cad0.format(q.projectedBalance)}, cumulative contributions ${cad0.format(q.cumulativeContributions)}" data-age="${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}" data-years="${Number.isInteger(q.yearsInvested)?q.yearsInvested:q.yearsInvested.toFixed(1)}" data-balance="${q.projectedBalance}" data-contributions="${q.cumulativeContributions}"></circle><circle class="cg-point cg-point--contributions cg-explorer-point" cx="${xx(q.age)}" cy="${yyy(q.cumulativeContributions)}" r="5" tabindex="0" role="button" aria-label="Age ${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}, cumulative contributions ${cad0.format(q.cumulativeContributions)}, projected balance ${cad0.format(q.projectedBalance)}" data-age="${Number.isInteger(q.age)?q.age:q.age.toFixed(1)}" data-years="${Number.isInteger(q.yearsInvested)?q.yearsInvested:q.yearsInvested.toFixed(1)}" data-balance="${q.projectedBalance}" data-contributions="${q.cumulativeContributions}"></circle>`).join('')}<text class="cg-axis-title" x="${(width+left-right)/2}" y="${height-8}" text-anchor="middle">Age</text>`;enhancePointTargets(exChart);exChart.querySelectorAll('.cg-explorer-point').forEach(p=>{const show=()=>pointDetail.textContent=`Age ${p.dataset.age} · ${p.dataset.years} years invested — cumulative contributions ${cad0.format(Number(p.dataset.contributions))}; projected balance ${cad0.format(Number(p.dataset.balance))}.`;p.addEventListener('focus',show);p.addEventListener('click',show);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})}
- function renderProjection(){clearErrors();const sa=form.elements.startingAge,ra=form.elements.retirementAge,mc=form.elements.monthlyContribution,ar=form.elements.annualReturn,fields=[['startingAge',sa],['retirementAge',ra],['monthlyContribution',mc],['annualReturn',ar]];for(const [n,i] of fields){if(!Number.isFinite(i.valueAsNumber)){setErr(n,'Enter a valid number.');return}if(!i.validity.valid){setErr(n,i.validationMessage||'Check this value.');return}}try{const p=project({startingAge:sa.valueAsNumber,retirementAge:ra.valueAsNumber,monthlyContribution:mc.valueAsNumber,annualReturn:ar.valueAsNumber/100}),pts=displayPoints(p);summaryYears.textContent=String(p.yearsInvested);summaryContributions.textContent=cad0.format(p.totalContributions);summaryBalance.textContent=cad0.format(p.finalBalance);summaryGrowth.textContent=cad0.format(p.projectedInvestmentGrowth);renderTable(pts);renderChart(p,pts)}catch(e){if(e.field)setErr(e.field,e.msg);else globalError.textContent=e.msg}}
+ const pointInstructions=pointDetail.textContent;
+ function clearProjection() {
+   for (const summary of [summaryYears, summaryContributions, summaryBalance, summaryGrowth]) {
+     summary.textContent = '—';
+   }
+   tbody.replaceChildren();
+   a11y.replaceChildren();
+   exChart.replaceChildren();
+   pointDetail.textContent = pointInstructions;
+ }
+
+ function renderProjection() {
+   clearErrors();
+   const { startingAge, retirementAge, monthlyContribution, annualReturn } = form.elements;
+   for (const [name, input] of Object.entries({ startingAge, retirementAge, monthlyContribution, annualReturn })) {
+     if (!Number.isFinite(input.valueAsNumber) || !input.validity.valid) {
+       const message = Number.isFinite(input.valueAsNumber)
+         ? input.validationMessage || 'Check this value.'
+         : 'Enter a valid number.';
+       clearProjection();
+       setErr(name, message);
+       return;
+     }
+   }
+   try {
+     const projection = project({
+       startingAge: startingAge.valueAsNumber,
+       retirementAge: retirementAge.valueAsNumber,
+       monthlyContribution: monthlyContribution.valueAsNumber,
+       annualReturn: annualReturn.valueAsNumber / 100,
+     });
+     const points = displayPoints(projection);
+     summaryYears.textContent = String(projection.yearsInvested);
+     summaryContributions.textContent = cad0.format(projection.totalContributions);
+     summaryBalance.textContent = cad0.format(projection.finalBalance);
+     summaryGrowth.textContent = cad0.format(projection.projectedInvestmentGrowth);
+     pointDetail.textContent = pointInstructions;
+     renderTable(points);
+     renderChart(projection, points);
+   } catch (error) {
+     clearProjection();
+     if (error.field) setErr(error.field, error.msg);
+     else globalError.textContent = error.msg;
+   }
+ }
  function schedule(){clearTimeout(debounce);debounce=setTimeout(renderProjection,120)}form.addEventListener('input',schedule);form.addEventListener('change',renderProjection);renderProjection();
  window.__CG_PREVIEW_READY__=true;
 })();

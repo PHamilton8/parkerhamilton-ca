@@ -3,15 +3,15 @@
   "mode": "NORMAL_CLEAN_AUDIT",
   "repository": "PHamilton8/parkerhamilton-ca",
   "evidenceMaxAgeMs": 3600000,
-  "inputsSha256": "d5cac25ba3f9e79b21af8e2d5ef0eb2fcee79e21afefd89dd27d9f4c4b988b71",
+  "inputsSha256": "bd6b82b99da971c902040828cb85ad76f6fbf2fbb392a83ae17f4ca5fac5d9ae",
   "runtime": {
     "node": "v24.22.1",
     "nodeUndici": "7.30.1",
     "openssl": "3.5.9"
   },
   "packageHashes": {
-    "package.json": "0acbe53edef20bff775fe1459a02c9bd004620533c5e7368fbb8525c884f3268",
-    "package-lock.json": "3cfebc47a6d14f35ba0039525101ae7020d3104f02f17a509db7139cefc8eca6"
+    "package.json": "c31bfbaed3ce9a750eb0d28a3f7b44a9561281e0925853dddec0940a25175ffa",
+    "package-lock.json": "0edb7be444b9c2da5a571704f674c466dfc81451c7054b45084c2e046bb6237c"
   },
   "toolchain": {
     "npm": "11.19.1",
@@ -19,8 +19,8 @@
     "wranglerCliSha256": "8dab269b2b490df04d1aeac0858a8d56af494b4144bcb4b66171b41d114cf88b",
     "installedPackages": {
       "astro": {
-        "version": "7.3.3",
-        "sha256": "52e1cf1509a5762418fc014c00b1af5120f1d64a2a11a64779304e47f2e7bc30"
+        "version": "7.4.13",
+        "sha256": "b732d5708645341faf184fd3b561a45447f3f3227bd8f075a40f46f6d10dc650"
       },
       "wrangler": {
         "version": "4.154.0",
@@ -39,24 +39,24 @@
         "sha256": "ad4a2535d72eb638053a38867b1abf43c328cd1c1dbae5cf4172d498365a8b97"
       },
       "undici": {
-        "version": "8.12.2",
-        "sha256": "16723528eaa06df7f3b29ea52584e9127608fd9e8de066c39339aa806ad9da84"
+        "version": "8.14.0",
+        "sha256": "733c7f6a6042701cc58f2fb6847af168dcecb81c5c73c13cbe55d198f870abc9"
       },
       "devalue": {
-        "version": "5.9.3",
-        "sha256": "73848cc2689e4021c1d83d1ed6bbee66ba84d434c2756e3f684f7a6e72100681"
+        "version": "6.0.4",
+        "sha256": "1186cde27ea2f494b3dbe9a00a55ae38e2c1d631936d985ab6be52a88719049b"
       },
       "source-map-js": {
-        "version": "1.2.2",
-        "sha256": "9f1ea63b1661d0f6e5fcd50b625d86cddd77de870a0019b23262360987b487f5"
+        "version": "1.3.0",
+        "sha256": "6335387d0fc7ee9c6ff33e1e10e9fff8d9add3b6f48fc4fdbe9d20ea3d368c87"
       },
       "vite": {
-        "version": "8.2.4",
-        "sha256": "957f44e8e8cad72131365571a2b619977462327068eaf05bfa276689f2361d78"
+        "version": "8.4.0",
+        "sha256": "57e51381d1cabad7b056179f0bd4d87ad116e885d1ca899a3f8d512aacf83ecf"
       },
       "smol-toml": {
-        "version": "1.9.0",
-        "sha256": "0e35bde6992fef675058596ea0e94c2d3ca65e5f9b73a326d94208be6210f192"
+        "version": "1.9.1",
+        "sha256": "d7ad6488e35b31d46bac6412d2d35225db4d693f02a415d872714ceb7e3d7138"
       },
       "fast-uri": {
         "version": "3.1.9",
