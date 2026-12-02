@@ -278,6 +278,34 @@ test('approved mobile contact and footer treatment covers portfolio routes only'
 });
 
 
+test('narrow contact headings stay clear of the Email me link', async ({ page }) => {
+  for (const route of ['/', '/work/design-day']) {
+    for (const width of [300, 320, 390, 414]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(route, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const contact = page.locator('#contact');
+      const heading = contact.getByRole('heading', { name: 'Have a question?' });
+      const email = contact.getByRole('link', { name: 'Email me', exact: true });
+      await expect(heading).toBeVisible();
+      await expect(email).toBeVisible();
+
+      const { titleRight, emailLeft } = await contact.evaluate((panel) => {
+        const title = panel.querySelector('h2')!;
+        const button = panel.querySelector('a')!;
+        const text = document.createRange();
+        text.selectNodeContents(title);
+        return {
+          titleRight: text.getBoundingClientRect().right,
+          emailLeft: button.getBoundingClientRect().left,
+        };
+      });
+      expect(emailLeft - titleRight, `${route} at ${width}px`).toBeGreaterThanOrEqual(8);
+    }
+  }
+});
+
+
 test('remaining case pages match the approved mobile contact geometry and retain email keyboard access', async ({ page }) => {
   for (const width of [320, 390, 560]) {
     await page.setViewportSize({ width, height: 844 });
