@@ -1468,4 +1468,5 @@ body.route-home .site-footer {
 
 @media (width <= 480px) {
   .home-page .hero-lede { text-wrap: balance; }
+  .home-page .featured-card[data-project-slug='compound-growth'] h3 { text-wrap: balance; }
 }
