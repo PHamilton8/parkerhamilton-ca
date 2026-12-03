@@ -429,18 +429,21 @@ test.describe('Wave 2 Revision A Homepage rendered acceptance', () => {
     }
   });
 
-  test('Homepage remains contained at the required responsive widths', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'chromium', 'Revision A responsive evidence is Chromium-specific.');
-    for (const width of [1024, 820, 390]) {
+  for (const width of [1024, 820, 390]) {
+    test(`Homepage remains contained at ${width}px`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'chromium', 'Revision A responsive evidence is Chromium-specific.');
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/');
-      await page.waitForLoadState('networkidle');
+      const response = await page.goto('/', { waitUntil: 'load' });
+      expect(response?.ok()).toBe(true);
+      const aboutSection = page.locator('.home-page .about-section');
+      await expect(aboutSection).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
-      const columns = await page.locator('.home-page .about-section').evaluate((node) => getComputedStyle(node).gridTemplateColumns);
+      const columns = await aboutSection.evaluate((node) => getComputedStyle(node).gridTemplateColumns);
       expect(columns.trim().split(/\s+/)).toHaveLength(1);
       await page.screenshot({ path: testInfo.outputPath('revision-a-home-' + width + '.png'), fullPage: true });
-    }
-  });
+    });
+  }
 });
 
 
