@@ -38,6 +38,9 @@ test('Design Day video renders controls, captions and local media', async ({ pag
   })).toBe(true);
   const captions = video.locator('track[kind="captions"]');
   await expect(captions).toHaveAttribute('srclang', 'en');
+  await expect(captions).toHaveAttribute('label', 'English');
+  await expect(video).toHaveAttribute('aria-describedby', 'design-video-equivalent');
+  await expect(page.locator('video + #design-video-equivalent')).toContainText('synthesized notes at changing pitches');
   await audit('video metadata and controls ready');
   await screenshot(info, video, 'Design Day video and native controls');
 });

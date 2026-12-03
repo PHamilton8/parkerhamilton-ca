@@ -207,7 +207,7 @@
   }
   .tool-heading { max-width: 55rem; padding: clamp(0.5rem, 1.5vw, 1rem) clamp(0.25rem, 1vw, 0.75rem) 1.5rem; }
   .tool-kicker, .step-label { margin: 0; color: var(--color-teal); font-size: var(--text-xs); line-height: 1.3; font-weight: 820; letter-spacing: 0.12em; text-transform: uppercase; }
-  .tool-heading h2 { margin: 0.35rem 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.03; letter-spacing: -0.045em; }
+  .tool-heading h2 { margin: 0.35rem 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.03; letter-spacing: calc(-0.045em + var(--heading-tracking-increase)); }
   .tool-heading > p:not(.tool-kicker) { margin: 0.8rem 0 0; color: var(--color-text); max-width: 48rem; }
 
   .mode-fieldset { margin: 0; padding: 0 0 1.5rem; border: 0; }
@@ -227,7 +227,7 @@
   .input-panel { border-right: 1px solid var(--color-line); background: var(--color-surface-soft); }
   .panel-heading { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.7rem; align-items: start; margin-bottom: 1.4rem; }
   .panel-heading .step-label { padding-top: 0.18rem; }
-  .panel-heading h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
+  .panel-heading h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; letter-spacing: calc(-0.02em + var(--heading-tracking-increase)); }
   .panel-heading p:not(.step-label) { margin: 0.3rem 0 0; color: var(--color-muted); font-size: 0.82rem; line-height: 1.45; }
 
   .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.85rem; }
@@ -269,7 +269,7 @@
   .trajectory { margin: 0; padding: clamp(1.4rem, 2.5vw, 2rem) clamp(0.3rem, 1vw, 0.8rem) 0.7rem; }
   .trajectory figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem); gap: 1.5rem; align-items: end; padding-inline: clamp(0.2rem, 1vw, 0.7rem); }
   .trajectory figcaption > div { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.7rem; align-items: baseline; }
-  .trajectory h3 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .trajectory h3 { margin: 0; font-size: 1.2rem; letter-spacing: calc(-0.02em + var(--heading-tracking-increase)); }
   .trajectory figcaption > p { margin: 0; color: var(--color-muted); font-size: 0.78rem; line-height: 1.45; }
   .chart-wrap { margin-top: 1.2rem; width: 100%; overflow: hidden; }
   [data-chart] { display: block; width: 100%; height: auto; min-height: 15rem; }

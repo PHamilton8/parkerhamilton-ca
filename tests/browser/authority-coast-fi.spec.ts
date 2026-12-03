@@ -68,8 +68,8 @@ test('CF-D01 keeps Coast terminal spacing route-local and preserves non-Coast Co
     await page.setViewportSize({ width, height: width >= 820 ? 900 : 844 });
     await open(page);
 
-    await expect(page.locator('.case-hero__premise')).toHaveText(
-      'This tool models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.',
+    await expect(page.locator('.case-hero__copy > p').first()).toHaveText(
+      'This calculator models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.',
     );
 
     const coastGeometry = await page.evaluate(() => {

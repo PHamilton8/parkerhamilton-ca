@@ -12,13 +12,15 @@ if (!project) throw new Error('AskWill project record is missing.');
 <BaseLayout
   approvedMobileContact
   title="Rebuilding AskWill.ca"
-  description="A full website rethink for a family-run water-service business, covering structure, content, SEO, privacy, and QA."
+  description="Customer research, GA4 analytics, and a 19-page Wix-to-Astro rebuild for a family-run residential water-treatment business."
   canonicalPath={project.route}
 >
 <article class="askwill-case"><header class="askwill-hero">
+<div class="askwill-hero__intro">
 <h1>Rebuilding AskWill.ca</h1>
-<p class="askwill-lede">I built the original AskWill site in Wix and maintained it for several years. It worked well, although visually it had a bit of an “amateur PowerPoint deck” vibe. Over that time, I conducted usability testing and monitored customer feedback and GA4 data to identify opportunities for improvement. By the time I rebuilt it, I had a pretty good idea of what I wanted to change.</p>
-<p class="askwill-lede">For the rebuild, I organized the service pages around recognizable problems such as staining and odour, and made the owner’s contact options more prominent. I also migrated the site from Wix to an Astro-based build hosted on Cloudflare.</p>
+<p class="askwill-lede">I built the original AskWill site in Wix and ran it for several years. It did the job, even if it had a bit of an “amateur PowerPoint deck” vibe. Over that time, I tracked GA4 data, ran usability sessions and website A/B tests, and dug through thousands of customer inquiries. By the time I rebuilt it, I had a clear list of what needed to change.</p>
+<p class="askwill-lede">For the rebuild, I reorganized the service pages around recognizable water problems like staining, odour, and hard water, made it easier to reach Will directly, and moved the site off Wix onto a static Astro build hosted on Cloudflare.</p>
+</div>
 <ProjectMetadata tags={project.tags} />
 <dl aria-label="Project context" class="askwill-facts">
 <div><dt>Business</dt><dd>Family-run water-treatment and well-services business</dd></div>
@@ -32,13 +34,13 @@ if (!project) throw new Error('AskWill project record is missing.');
 <div class="askwill-decisions" role="list">
 <div role="listitem"><p><span>V1</span>Small layout changes could take too much work and affect nearby elements.</p><p><span>V2</span>Reusable components and explicit CSS rules.</p></div>
 <div role="listitem"><p><span>V1</span>Desktop and mobile layouts could behave differently than expected.</p><p><span>V2</span>Defined responsive rules and repeatable viewport testing.</p></div>
-<div role="listitem"><p><span>V1</span>Changes were difficult to review before publishing.</p><p><span>V2</span>A source-controlled workflow where changes could be tested and reviewed before going live.</p></div>
+<div role="listitem"><p><span>V1</span>Changes were difficult to review before publishing.</p><p><span>V2</span>A source-controlled workflow where changes were easy to test before going live.</p></div>
 </div>
 </section>
 </div><section class="askwill-section askwill-section--research" aria-labelledby="research-title">
 <div class="askwill-intro">
 <div><p class="askwill-eyebrow">Research behind the rebuild</p><h2 id="research-title">Listening before rearranging</h2></div>
-<p>I analyzed 1000+ customer inquiries and search queries and moderated 15+ interviews/usability sessions to understand customers’ questions, terminology and points of confusion. Those findings helped me decide what to make clearer, what to bring forward, and where people needed an easier way to reach Will.</p>
+<p>I analyzed 4,000+ customer inquiries and search queries and moderated 15+ interviews and usability sessions to see how homeowners actually describe their water issues and where they got stuck. That research helped me decide how to redesign the page structure, where to replace technical terminology with plain language, and where people needed an easier way to reach Will.</p>
 </div>
 </section><section aria-labelledby="visual-direction-title" class="askwill-section askwill-section--visual">
 <div class="askwill-intro">
@@ -48,26 +50,26 @@ if (!project) throw new Error('AskWill project record is missing.');
 <figure aria-label="AskWill homepage hero before and after" class="askwill-comparison askwill-home-comparison">
 <div class="askwill-compare-grid">
 <div class="askwill-panel"><p class="askwill-panel-label">V1 · Wix</p><div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window askwill-media-window--home"><img alt="Authentic crop of the original AskWill Wix homepage hero." src="/assets/projects/askwill/case-home-wix-approved.png" width="1004" height="548"/></div></div></div>
-<div class="askwill-panel"><p class="askwill-panel-label">V2 · Rebuild</p><div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window askwill-media-window--home"><img alt="Parker-supplied current AskWill homepage screenshot showing the rebuilt desktop homepage." src="/assets/projects/askwill/case-home-rebuilt-approved.png" width="1088" height="617"/></div></div></div>
+<div class="askwill-panel"><p class="askwill-panel-label">V2 · Rebuild</p><div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window askwill-media-window--home"><img alt="Rebuilt AskWill desktop homepage showing the Water Problems hero and service navigation." src="/assets/projects/askwill/case-home-rebuilt-approved.png" width="1088" height="617"/></div></div></div>
 </div>
 </figure>
 </section><section aria-labelledby="clearest-change" class="askwill-section askwill-section--comparison">
 <div class="askwill-intro">
 <div><p class="askwill-eyebrow">Services</p><h2 id="clearest-change"><span class="askwill-services-title-line">Starting with</span> <span class="askwill-services-title-line">the problem</span></h2></div>
 <div class="askwill-intro-copy">
-<p>Version 1 already had detailed service pages, but customers often knew the problem they were seeing before they knew which service or equipment they needed.</p>
-<p>The rebuilt Services page lets homeowners start with problems such as hard water, staining, odour, or low pressure, then points them toward the relevant service.</p>
+<p>Version 1 had detailed service pages, but customers often knew the problem they were seeing before they knew which service they needed.</p>
+<p>The rebuilt Services page lets homeowners start with problems like hard water, staining, or low pressure, then points them toward the relevant service.</p>
 </div>
 </div>
 <figure id="services-comparison-title" aria-label="AskWill Services page before and after" class="askwill-comparison" data-kind="services">
 <div class="askwill-compare-grid">
 <div class="askwill-panel">
 <p class="askwill-panel-label">V1 · Wix</p>
-<div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window"><img alt="Parker-supplied Wix Services screenshot showing the original service-directory card grid." src="/assets/projects/askwill/case-services-wix-approved.png" width="1004" height="548"/></div></div>
+<div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window"><img alt="Original AskWill Wix Services page showing the service-directory card grid." src="/assets/projects/askwill/case-services-wix-approved.png" width="1004" height="548"/></div></div>
 </div>
 <div class="askwill-panel">
 <p class="askwill-panel-label">V2 · Rebuild</p>
-<div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window"><img alt="Parker-supplied current AskWill Services screenshot showing the symptom-led service guide." src="/assets/projects/askwill/case-services-rebuilt-approved.png" width="1088" height="621"/></div></div>
+<div class="askwill-browser"><div aria-hidden="true" class="askwill-browser-bar"><i></i><i></i><i></i></div><div class="askwill-media-window"><img alt="Rebuilt AskWill Services page showing the symptom-led water problem guide." src="/assets/projects/askwill/case-services-rebuilt-approved.png" width="1088" height="621"/></div></div>
 </div>
 </div>
 </figure>
@@ -96,10 +98,10 @@ if (!project) throw new Error('AskWill project record is missing.');
 </div>
 <div aria-label="AskWill rebuild validation evidence" class="askwill-proof askwill-proof--approved">
 <div><strong>199</strong><span>source tests</span></div>
-<div><strong>399</strong><span>QA groups</span></div>
-<div><strong>72</strong><span>screenshots and browser captures reviewed</span></div>
+<div><strong>399</strong><span>QA checks across routes and forms</span></div>
+<div><strong>72</strong><span>browser screenshots reviewed</span></div>
 <div><strong>Firefox + WebKit</strong><span>cross-engine checks</span></div>
 </div>
 </section><section aria-label="Final live result" class="askwill-section askwill-section--live-final"><p class="askwill-live-result">The rebuilt site is now live at <a class="askwill-live-link" href="https://askwill.ca/" rel="noopener noreferrer" target="_blank">AskWill.ca</a>.</p></section></article>
-  <ContactBand mobileEmailLabel />
+  <ContactBand />
 </BaseLayout>

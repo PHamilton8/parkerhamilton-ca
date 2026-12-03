@@ -4,12 +4,12 @@ import path from 'node:path';
 import { QA_PROFILE, requiresAuthority } from './qa-profile';
 
 const routes = [
-  { key: 'home', path: '/', h1: 'I like figuring things out.', title: 'Parker Hamilton' },
+  { key: 'home', path: '/', h1: 'I like figuring things out.', title: 'Parker Hamilton · Behavioural Science & Consumer Insights' },
   { key: 'design-day', path: '/work/design-day', h1: 'Design Day 2023', title: 'Design Day 2023 — Parker Hamilton' },
   { key: 'reporting-workflow', path: '/work/reporting-workflow', h1: 'Automating a Reporting Workflow', title: 'Automating a Reporting Workflow — Parker Hamilton' },
   { key: 'grocery-automation', path: '/work/grocery-automation', h1: 'Grocery Automation', title: 'Grocery Automation — Parker Hamilton' },
   { key: 'askwill', path: '/work/askwill', h1: 'Rebuilding AskWill.ca', title: 'Rebuilding AskWill.ca — Parker Hamilton' },
-  { key: 'coast-fi', path: '/work/coast-fi', h1: 'Coast FI Calculator', title: 'Coast FI / Net Worth Calculator — Parker Hamilton' },
+  { key: 'coast-fi', path: '/work/coast-fi', h1: 'Coast FI Calculator', title: 'Coast FI Calculator — Parker Hamilton' },
   { key: 'compound-growth', path: '/work/compound-growth', h1: 'Compound Growth & Retirement Investing', title: 'Compound Growth & Retirement Investing — Parker Hamilton' },
   { key: 'smith-manoeuvre', path: '/work/smith-manoeuvre', h1: 'Smith Manoeuvre Model', title: 'Smith Manoeuvre Model — Parker Hamilton' },
 ] as const;

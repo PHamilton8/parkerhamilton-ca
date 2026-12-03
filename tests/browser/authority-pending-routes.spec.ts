@@ -128,7 +128,7 @@ test.describe('Final Grocery / AskWill / Smith authority gates', () => {
     await expect(page.getByText(/Graph C/i)).toHaveCount(0);
     await expect(page.getByText(/Option [23]/i)).toHaveCount(0);
     await page.getByText('Detailed assumptions and limitations', { exact: true }).click();
-    await expect(page.getByText('The estimated tax offset is only an illustration. The public UI fixes the model assumption at 100% of modeled HELOC interest eligible before applying the marginal tax-rate proxy. Actual deductibility depends on the use and tracing of borrowed funds, income-earning purpose, legal obligations, record keeping, and other tax rules. This calculator does not determine tax eligibility.', { exact: true })).toBeVisible();
+    await expect(page.getByText('The estimated tax offset is only an illustration. The public UI fixes the model assumption at 100% of modelled HELOC interest eligible before applying the marginal tax-rate proxy. Actual deductibility depends on the use and tracing of borrowed funds, income-earning purpose, legal obligations, record keeping, and other tax rules. This calculator does not determine tax eligibility.', { exact: true })).toBeVisible();
     await expect(page.locator('[data-smith-field="deductibleInterestAssumption"]')).toHaveCount(0);
     await expect(page.locator('[data-smith-calculator]')).toHaveAttribute('data-fixed-deductible-interest-assumption', '1');
     const details = page.locator('details').filter({ has: page.getByText('View yearly model data', { exact: true }) });
@@ -245,20 +245,22 @@ test('Grocery JSON copy has no single-word costs line at 1440px', async ({ page,
   expect(alignment.titleLeft - alignment.gridLeft).toBeGreaterThanOrEqual(764.25);
 });
 
-test('Home Grocery card starts its I and and lines as requested at 1440px', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Owner line-position targets use pinned Chromium at 1440px; cross-engine content and interaction gates remain separate.');
+test('Home Grocery card uses the approved copy and full thumbnail width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/', { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  const paragraph = page.locator('.secondary-card[data-project-slug="grocery-automation"] .project-premise');
-  await expect(paragraph).toHaveText('To automate a recurring task at work, I built a Python workflow that turns weekly flyer data into menu options and grocery lists.');
+  const card = page.locator('.secondary-card[data-project-slug="grocery-automation"]');
+  const paragraph = card.locator('.project-premise');
+  await expect(paragraph).toHaveText('To automate a recurring task at work, I built a Python and Gemini API workflow that turns weekly flyer data into menu options and grocery lists.');
   await expect(paragraph.locator('br')).toHaveCount(0);
-  expect(await renderedLines(paragraph)).toEqual([
-    'To automate a recurring task at work,',
-    'I built a Python workflow that turns',
-    'weekly flyer data into menu options',
-    'and grocery lists.',
-  ]);
+  const edges = await card.evaluate((element) => {
+    const copy = element.querySelector('.project-premise')!.getBoundingClientRect();
+    const title = element.querySelector('.title-band')!.getBoundingClientRect();
+    const frame = element.querySelector('.secondary-visual')!.getBoundingClientRect();
+    return { leftDelta: Math.abs(copy.left - title.left), rightDelta: Math.abs(copy.right - frame.right) };
+  });
+  expect(edges.leftDelta).toBeLessThanOrEqual(1);
+  expect(edges.rightDelta).toBeLessThanOrEqual(1);
 });
 
 test('approved mobile contact and footer treatment covers portfolio routes only', async ({ page }) => {
@@ -273,6 +275,34 @@ test('approved mobile contact and footer treatment covers portfolio routes only'
   await page.goto('/wealthsimple-2026', { waitUntil: 'load' });
   await expect(page.locator('body')).not.toHaveClass(/approved-mobile-contact/);
   await expect(page.locator('.site-footer-inner')).not.toHaveCSS('color', 'rgb(95, 111, 117)');
+});
+
+
+test('narrow contact headings stay clear of the Email me link', async ({ page }) => {
+  for (const route of ['/', '/work/design-day']) {
+    for (const width of [300, 320, 390, 414]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(route, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const contact = page.locator('#contact');
+      const heading = contact.getByRole('heading', { name: 'Have a question?' });
+      const email = contact.getByRole('link', { name: 'Email me', exact: true });
+      await expect(heading).toBeVisible();
+      await expect(email).toBeVisible();
+
+      const { titleRight, emailLeft } = await contact.evaluate((panel) => {
+        const title = panel.querySelector('h2')!;
+        const button = panel.querySelector('a')!;
+        const text = document.createRange();
+        text.selectNodeContents(title);
+        return {
+          titleRight: text.getBoundingClientRect().right,
+          emailLeft: button.getBoundingClientRect().left,
+        };
+      });
+      expect(emailLeft - titleRight, `${route} at ${width}px`).toBeGreaterThanOrEqual(8);
+    }
+  }
 });
 
 

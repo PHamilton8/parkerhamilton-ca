@@ -133,7 +133,7 @@ test.describe('Final-RC global release gates', () => {
       expect(await askwillImage.evaluate((el) => getComputedStyle(el).objectPosition)).toMatch(/^(left top|0% 0%)$/);
 
       const coast = page.locator('.secondary-card:has(a[href="/work/coast-fi"]) .project-premise');
-      await expect(coast).toHaveText('This tool models how early retirement contributions can give compound growth more time to work and reduce future contribution needs.');
+      await expect(coast).toHaveText('A calculator that models how early contributions give compound growth more time to work and reduce future contribution needs.');
 
       const about = page.locator('.about-section');
       const contact = about.locator('.split-contact');

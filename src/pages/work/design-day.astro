@@ -10,7 +10,7 @@ if (!project) throw new Error('Design Day project data is unavailable.');
 <header class="design-hero">
 <div class="design-hero-copy">
 <h1>Design Day 2023</h1>
-<p class="design-lede">For Design Day 2023, we built our own take on a laser-powered musical instrument.</p>
+<p class="design-lede">For Design Day 2023, I managed a cross-functional engineering team to build an accessibility-focused, laser-powered musical instrument.</p>
 <div class="design-award"><a href="https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/past-winners">1st place at Design Day 2023 <span aria-hidden="true" class="external-mark">↗</span></a></div>
 </div>
 <figure class="design-hero-image"><img alt="The final circular light-based electronic musical instrument with illuminated interaction points arranged around its rim." height="1600" src="/assets/projects/design-day/design-day-hero-prototype-final.jpg" width="1200"/></figure>
@@ -20,10 +20,9 @@ if (!project) throw new Error('Design Day project data is unavailable.');
 <figure class="design-figure origin-media"><img alt="A transparent pink laser harp on display at the Canada Science and Technology Museum." height="1200" src="/assets/projects/design-day/design-day-museum-reference.jpg" width="1480"/><figcaption>Laser harp at the Canada Science and Technology Museum.</figcaption></figure>
 <div class="section-copy origin-copy">
 <p class="eyebrow">Origin</p>
-<h2 id="inspiration-title">Where it started</h2>
+<h2 id="inspiration-title">Starting with accessibility</h2>
 <div class="design-reading">
-<p>The idea started after we saw a laser harp at the Canada Science and Technology Museum. We used that interaction as the starting point for our own instrument.</p>
-<p>We wanted to explore whether we could design and produce an instrument that relies less on precise finger movements compared to traditional string instruments.</p>
+<p>Traditional string instruments demand fine finger control, which shuts a lot of people out of playing. After seeing a laser harp at the Canada Science and Technology Museum, we asked whether we could build a simpler, more accessible take on that same light-beam interaction.</p>
 </div>
 </div>
 </div>
@@ -37,16 +36,16 @@ if (!project) throw new Error('Design Day project data is unavailable.');
 <ol aria-label="How the prototype works" class="design-mechanism design-mechanism-desktop"><li>Break the beam</li><li>Arduino</li><li>synthesizer</li><li>sound</li></ol>
 </div>
 
-<div class="demo-mobile-row"><ol aria-label="How the prototype works" class="design-mechanism design-mechanism-mobile"><li>Break the beam</li><li>Arduino</li><li>synthesizer</li><li>sound</li></ol><div class="demo-media"><video aria-describedby="design-video-equivalent" aria-label="Demo of the final instrument being played." class="design-video" controls="" height="848" poster="/assets/projects/design-day/design-day-demo-poster.jpg" preload="metadata" width="480"><source src="/assets/projects/design-day/design-day-working-demo.mp4" type="video/mp4"/><track kind="captions" src="/assets/projects/design-day/design-day-working-demo.vtt" srclang="en" label="English" />Your browser does not support the working demonstration video.</video></div></div></div>
-<p class="sr-only" id="design-video-equivalent">A hand moves around the circular instrument and engages illuminated interaction points around its rim. As different points respond, the instrument produces synthesized notes at changing pitches. The clip repeats this interaction at several positions to show the prototype working.</p>
+<div class="demo-mobile-row"><ol aria-label="How the prototype works" class="design-mechanism design-mechanism-mobile"><li>Break the beam</li><li>Arduino</li><li>synthesizer</li><li>sound</li></ol><div class="demo-media"><video aria-describedby="design-video-equivalent" aria-label="Demo of the final instrument being played." class="design-video" controls="" height="848" poster="/assets/projects/design-day/design-day-demo-poster.jpg" preload="metadata" width="480"><source src="/assets/projects/design-day/design-day-working-demo.mp4" type="video/mp4"/><track kind="captions" src="/assets/projects/design-day/design-day-working-demo.vtt" srclang="en" label="English" />Your browser does not support the working demonstration video.</video>
+<p class="sr-only" id="design-video-equivalent">A hand moves around the circular instrument and engages illuminated interaction points around its rim. As different points respond, the instrument produces synthesized notes at changing pitches. The clip repeats this interaction at several positions to show the prototype working.</p></div></div></div>
 </section>
-<section aria-labelledby="build-title" class="design-section design-build"><div class="build-layout"><div class="section-copy build-copy"><p class="eyebrow">Process</p><h2 id="build-title">Building the prototype</h2><div class="design-reading"><p>We 3D-printed the mounts, soldered the circuitry, wired the lasers and sensors, and tested the electronics before putting everything together. I’d be giving myself far too much credit if I pretended I was an electronics expert, but I was fortunate to have teammates who were.</p></div></div><div class="design-gallery build-gallery">
+<section aria-labelledby="build-title" class="design-section design-build"><div class="build-layout"><div class="section-copy build-copy"><p class="eyebrow">Process</p><h2 id="build-title">Building the prototype</h2><div class="design-reading"><p>We 3D-printed the mounts, soldered the circuitry, wired the lasers and sensors, and tested the electronics before putting everything together. I’d be giving myself far too much credit if I pretended I was an electronics expert, but I was fortunate to have teammates who were.<br /> They handled the heavier wiring work while I focused on keeping our team on schedule, scoping the build, coordinating the demo, and keeping team morale at a safe operating voltage.</p></div></div><div class="design-gallery build-gallery">
 <figure><img alt="Purple components being made on a 3D printer during fabrication." height="1080" loading="lazy" src="/assets/projects/design-day/design-day-print-components.jpg" width="1920"/><figcaption>3D-printing the mounts for the final instrument.</figcaption></figure>
 <figure><img alt="Hands soldering electronics on a workbench during the team build." height="1028" loading="lazy" src="/assets/projects/design-day/design-day-soldering.jpg" width="475"/><figcaption>Soldering components onto the prototyping board.</figcaption></figure>
 <figure><img alt="Illuminated components and wiring being tested on a workbench before final assembly." height="912" loading="lazy" src="/assets/projects/design-day/design-day-bench-test.jpg" width="1200"/><figcaption>A reassuring moment: the lights worked before we put everything together.</figcaption></figure>
 </div></div></section>
 </article>
-  <ContactBand mobileEmailLabel />
+  <ContactBand />
 </BaseLayout>
 
 <style>
@@ -55,7 +54,7 @@ img{display:block;max-width:100%} a{color:inherit} :focus-visible{outline:3px so
 
 .design-case{max-width:var(--content-main);margin-inline:auto;padding:clamp(3.5rem,8vw,7rem) clamp(1.125rem,3vw,2.25rem) clamp(4.5rem,8vw,7rem)}
 .design-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(18rem,.8fr);gap:clamp(2rem,5vw,5.5rem);align-items:center;padding-bottom:clamp(3.5rem,7vw,6rem);border-bottom:1px solid var(--color-line)}
-.design-hero h1{margin:0;max-width:48rem;font-size:clamp(3.2rem,6.5vw,6rem);line-height:.96;letter-spacing:-.06em}
+.design-hero h1{margin:0;margin-inline-end:-1rem;max-width:48rem;font-size:clamp(3.2rem,6.5vw,6rem);line-height:.96;letter-spacing:calc(-.06em + var(--heading-tracking-increase))}
 .design-lede{margin:1.6rem 0 0;color:var(--color-text);font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.55}
 .design-award{margin-top:1.45rem;padding-top:1.05rem;border-top:1px solid var(--color-line-strong);max-width:31rem}
 .design-award a{display:inline-flex;align-items:baseline;gap:.45rem;color:var(--color-deep-teal);font-size:clamp(.98rem,1.2vw,1.08rem);line-height:1.35;font-weight:800;text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -65,7 +64,7 @@ img{display:block;max-width:100%} a{color:inherit} :focus-visible{outline:3px so
 .design-hero-image img,.design-figure img,.design-gallery img,.design-video{display:block;width:100%;height:auto}
 figcaption{margin-top:.65rem;color:var(--color-muted);font-size:.78rem;line-height:1.4}
 .design-section{padding-top:clamp(4rem,8vw,7rem)}
-.section-copy h2,.design-heading h2{max-width:46rem;margin:0;font-size:clamp(2.2rem,4.5vw,4.2rem);line-height:1;letter-spacing:-.052em}
+.section-copy h2,.design-heading h2{max-width:46rem;margin:0;font-size:clamp(2.2rem,4.5vw,4.2rem);line-height:1;letter-spacing:calc(-.052em + var(--heading-tracking-increase))}
 .section-copy .eyebrow{margin-bottom:.85rem}
 .design-figure{padding:.55rem;border:1px solid var(--color-line);background:var(--color-surface)}
 .design-reading{max-width:var(--content-reading);color:var(--color-text)}.design-reading p{margin:0;font-size:1.04rem;line-height:1.6}.design-reading p+p{margin-top:1rem}
@@ -103,6 +102,7 @@ figcaption{margin-top:.65rem;color:var(--color-muted);font-size:.78rem;line-heig
 
 @media (max-width:51.25rem){
   .design-hero,.design-heading{grid-template-columns:1fr}
+  .design-hero h1{margin-inline-end:-.75rem}
   .design-heading .eyebrow{margin:0}
   .design-hero-image{max-width:35rem}
   .design-reading-wide{margin-left:0}
@@ -174,7 +174,7 @@ figcaption{margin-top:.65rem;color:var(--color-muted);font-size:.78rem;line-heig
 }
 .design-build .build-layout{display:grid;grid-template-columns:minmax(18rem,.72fr) minmax(0,1.28fr);gap:clamp(2.15rem,4vw,4.25rem);align-items:start}
 .design-build .build-copy{min-width:0;padding-top:.1rem}
-.design-build .build-copy h2{max-width:25rem;font-size:clamp(2.15rem,3.6vw,3.7rem);line-height:1;letter-spacing:-.052em}
+.design-build .build-copy h2{max-width:25rem;font-size:clamp(2.15rem,3.6vw,3.7rem);line-height:1;letter-spacing:calc(-.052em + var(--heading-tracking-increase))}
 .design-build .build-copy .design-reading{max-width:31rem;margin-top:1.35rem}
 .design-build .build-gallery{width:100%!important;max-width:none!important;margin:0!important;min-width:0;align-items:start}
 .design-build .build-gallery figure{min-width:0;height:auto;align-self:start;display:block}
@@ -224,4 +224,7 @@ figcaption{margin-top:.65rem;color:var(--color-muted);font-size:.78rem;line-heig
   .demo-mobile-row .demo-media{grid-column:1!important;grid-row:2!important;width:75%!important;justify-self:center!important}
 }
 
+@media (width > 61.25rem) {
+  .design-lede { width: calc(100% + 2.5rem); }
+}
 </style>

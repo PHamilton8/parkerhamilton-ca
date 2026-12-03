@@ -91,6 +91,13 @@ for (const route of [...pages, ...sections.map((section) => '/' + section)]) {
     const response = await page.goto(route, { waitUntil: 'load' });
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+    if (route === '/' || route.startsWith('/work/')) {
+      const contact = page.locator('#contact a[href^="mailto:"]');
+      await expect(contact).toHaveCount(1);
+      await expect(contact).toHaveAccessibleName('Email me');
+      await expect(contact).toHaveText('Email me');
+      await expect(contact).toBeVisible();
+    }
     const hash = new URL(route, origin).hash;
     if (hash) {
       await expect(page.locator(hash)).toBeVisible();

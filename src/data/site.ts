@@ -1,14 +1,14 @@
 export const site = {
   name: 'Parker Hamilton',
   origin: 'https://parkerhamilton.ca',
-  defaultTitle: 'Parker Hamilton',
+  defaultTitle: 'Parker Hamilton · Behavioural Science & Consumer Insights',
   titleTemplate: '%s — Parker Hamilton',
   description:
-    'Most of my projects start with a research question or something I think could work better.',
+    'Portfolio of Parker Hamilton (M.Sc. in Management, Marketing & Behavioural Science). Experiments, consumer research, analytics, and interactive financial tools.',
   email: 'parkerhamilton5324@gmail.com',
   linkedinUrl: undefined as string | undefined,
   location: 'Ottawa, Canada',
-  credential: 'MSc · Marketing Research & Behavioural Science',
+  credential: 'M.Sc. in Management (Marketing & Behavioural Science)',
   ogImage: '/assets/site/og-default.png',
 } as const;
 

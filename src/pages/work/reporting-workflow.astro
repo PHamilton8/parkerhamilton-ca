@@ -36,16 +36,15 @@ const stages = [
   },
 ];
 ---
-<BaseLayout approvedMobileContact title="Automating a Reporting Workflow" description="An Excel/VBA workflow redesign that reduced a recurring reporting process from 45+ minutes to < 10." canonicalPath={project.route}>
+<BaseLayout approvedMobileContact title="Automating a Reporting Workflow" description="An Excel/VBA reporting redesign adopted by a 12-person team, cutting recurring report preparation from 45+ minutes to under 10." canonicalPath={project.route}>
   <article class="reporting-case">
     <header class="reporting-hero">
       <p class="reporting-label">Excel/VBA · Internal reporting</p>
-      <h1>Automating a Reporting Workflow</h1>
-      <div class="reporting-result" aria-label="Report preparation reduced from 45 plus minutes to less than 10 minutes">
+      <h1>Automating a <span class="reporting-title-tail">Reporting Workflow</span></h1>
+      <div class="reporting-result" role="group" aria-label="Report preparation reduced from 45 plus minutes to less than 10 minutes">
         <strong><span class="reporting-result-value">45+ min</span><span class="reporting-result-arrow" aria-hidden="true">→</span><span class="reporting-result-value">&lt; 10 min</span></strong>
-        <div class="reporting-result-copy"><p>Recurring report preparation time.</p><p>Built for and used by a 12-person team.</p></div>
       </div>
-      <p class="reporting-lede">I redesigned a repetitive internal reporting process around structured lookup, auto-populated fields, reusable text, and user-triggered preparation actions.</p>
+      <p class="reporting-lede">I redesigned a recurring reporting process in Excel and VBA so staff could pull structured details, auto-fill information, and generate a prefilled email draft from one workbook.</p>
     </header>
 
     <section class="reporting-section reporting-problem" aria-labelledby="problem-title">
@@ -55,7 +54,7 @@ const stages = [
         </div>
         <div class="reporting-reading">
           <p>Each report required the same information to be found, re-entered, reformatted, and rewritten. A lot of the time was spent moving information between steps rather than doing anything new with it.</p>
-          <p>I started by mapping that repetition, then structured the lookup data and made the predictable parts available from one guided dashboard.</p>
+          <p>I mapped out every repeated step, organized the recurring details into structured lookup tables, and pulled the predictable parts into one guided sheet.</p>
         </div>
       </div>
     </section>
@@ -105,18 +104,19 @@ const stages = [
       </div>
       <div class="reporting-flow-grid">
         <div class="reporting-flow reporting-before"><h3>Before</h3><p class="reporting-flow-sequence">Retrieve from paper files → type → format → fill in paragraph templates → submit report → fill in email templates → find relevant recipients in files → prepare email → submit</p></div>
-        <div class="reporting-flow reporting-after"><h3>After</h3><p class="reporting-flow-sequence">Select → auto-populate → review → submit to portal → create prefilled email → send</p></div>
+        <div class="reporting-flow reporting-after"><h3>After</h3><p class="reporting-flow-sequence">Select → auto-populate → review → submit → create prefilled email → send</p></div>
       </div>
     </section>
 
     <section class="reporting-human" aria-labelledby="human-title">
       <div class="reporting-human-inner">
-        <div class="reporting-heading reporting-heading--single"><h2 id="human-title">What stayed manual</h2></div>
-        <div class="reporting-reading"><p>The tool prepared the repetitive parts so that the user could simply review the information, submit the report, and send the final email.</p></div>
+        <div class="reporting-heading reporting-heading--single"><h2 id="human-title">Human in the loop (and managing the transition)</h2></div>
+        <div class="reporting-reading"><p>Because these were formal reports going to external recipients, the workbook prepared the repetitive parts and prefilled the email draft, while staff still reviewed the details, submitted the report, and hit send themselves.</p>
+          <p>To make sure it actually stuck across the 12-person team, I wrote short step-by-step guides and walked colleagues through the workflow in one-on-one and group sessions.</p></div>
       </div>
     </section>
   </article>
-  <ContactBand mobileEmailLabel />
+  <ContactBand />
 </BaseLayout>
 
 <script>
@@ -144,19 +144,17 @@ const stages = [
   .reporting-case { max-width: var(--content-main); margin-inline: auto; padding: clamp(3.5rem, 8vw, 7rem) clamp(1.125rem, 3vw, 2.25rem) clamp(4.5rem, 8vw, 7rem); }
   .reporting-hero { max-width: 65rem; padding-bottom: clamp(3.5rem, 7vw, 6rem); border-bottom: 1px solid var(--color-line); }
   .reporting-label { margin: 0 0 1.1rem; color: var(--color-muted); font-size: .84rem; font-weight: 740; letter-spacing: .06em; text-transform: uppercase; }
-  .reporting-hero h1 { margin: 0; max-width: 53.25rem; font-size: clamp(3.25rem, 7vw, 6.3rem); line-height: .96; letter-spacing: -.06em; }
-  .reporting-result { display: grid; grid-template-columns: auto minmax(0, 20rem); align-items: end; gap: 1.2rem 2rem; margin-top: clamp(2rem, 4vw, 3.25rem); padding: 1.25rem 0; border-block: 1px solid var(--color-line-strong); }
+  .reporting-hero h1 { margin: 0; max-width: 53.25rem; font-size: clamp(3.25rem, 7vw, 6.3rem); line-height: .96; letter-spacing: calc(-.06em + var(--heading-tracking-increase)); }
+  .reporting-result { display: grid; grid-template-columns: 1fr; align-items: end; gap: 1.2rem 2rem; margin-top: clamp(2rem, 4vw, 3.25rem); padding: 1.25rem 0; border-block: 1px solid var(--color-line-strong); }
   .reporting-result strong { color: var(--color-teal); font-size: clamp(2rem, 4.7vw, 4rem); line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
   .reporting-result-value { display: inline-block; white-space: nowrap; }
   .reporting-result-arrow { display: inline-block; margin-inline: .72em; letter-spacing: 0; }
-  .reporting-result-copy { display: grid; gap: .35rem; }
-  .reporting-result p { margin: 0; color: var(--color-muted); font-size: .86rem; font-weight: 650; }
   .reporting-lede { max-width: 45rem; margin: 1.7rem 0 0; color: var(--color-text); font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.55; }
   .reporting-section { padding-top: clamp(4rem, 8vw, 7rem); }
   .reporting-heading { display: block; }
   .reporting-heading--single { display: block; }
   .reporting-heading .eyebrow { margin: 0 0 .9rem; }
-  .reporting-heading h2 { max-width: 42rem; margin: 0; font-size: clamp(2.25rem, 4.6vw, 4.35rem); line-height: 1; letter-spacing: -.052em; }
+  .reporting-heading h2 { max-width: 42rem; margin: 0; font-size: clamp(2.25rem, 4.6vw, 4.35rem); line-height: 1; letter-spacing: calc(-.052em + var(--heading-tracking-increase)); }
   .reporting-intro, .reporting-reading { max-width: var(--content-reading); margin: 1.75rem 0 0 auto; color: var(--color-text); }
   .reporting-reading p { margin: 0; font-size: 1.04rem; }
   .reporting-reading p + p { margin-top: 1rem; }
@@ -189,7 +187,7 @@ const stages = [
 
   .reporting-flow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.8rem; }
   .reporting-flow { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--color-line); }
-  .reporting-flow h3 { margin: 0; font-size: 1.45rem; letter-spacing: -.035em; }
+  .reporting-flow h3 { margin: 0; font-size: 1.45rem; letter-spacing: calc(-.035em + var(--heading-tracking-increase)); }
   .reporting-flow-sequence { margin: 1.25rem 0 0; color: var(--color-text); font-size: .88rem; font-weight: 700; line-height: 1.65; }
   .reporting-before { background: var(--color-surface); }
   .reporting-after { background: var(--color-pale-teal); }
@@ -197,7 +195,7 @@ const stages = [
 
   .reporting-human { margin-top: clamp(2.75rem, 5vw, 4rem); padding: 1.35rem 0 .2rem; border-top: 1px solid var(--color-line-strong); background: transparent; }
   .reporting-human-inner { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 4.2vw, 4rem); align-items: start; }
-  .reporting-human .reporting-heading h2 { color: var(--color-ink); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.12; letter-spacing: -.035em; }
+  .reporting-human .reporting-heading h2 { color: var(--color-ink); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.12; letter-spacing: calc(-.035em + var(--heading-tracking-increase)); }
   .reporting-human .reporting-reading { max-width: none; margin: 0; color: var(--color-text); }
   .reporting-human .reporting-reading p { font-size: .95rem; }
   .reporting-human .reporting-heading h2::after { content: ''; display: block; width: 2.2rem; height: 2px; margin-top: .55rem; background: var(--color-teal); }
@@ -209,7 +207,6 @@ const stages = [
     }
   }
   @media (max-width: 51.25rem) {
-    .reporting-result { grid-template-columns: 1fr; }
     .reporting-editorial-split { grid-template-columns: 1fr; gap: 1.35rem; }
     .reporting-demo-intro .reporting-heading, .reporting-demo-intro .reporting-intro, .reporting-problem .reporting-heading, .reporting-problem .reporting-reading, .reporting-flow-intro .reporting-heading, .reporting-flow-intro .reporting-reading { grid-column: 1; grid-row: auto; }
     .reporting-demo-intro .reporting-heading h2 { white-space: normal; }
@@ -236,5 +233,11 @@ const stages = [
     .reporting-flow-grid { grid-template-columns: 1fr; }
     .reporting-human { margin-top: 2.5rem; padding: 1.15rem 0 .1rem; }
     .reporting-human .reporting-heading h2::after { margin-top: .5rem; }
+  }
+  @media (width > 51.25rem) {
+    .reporting-hero h1 { max-width: none; }
+    .reporting-title-tail { display: block; white-space: nowrap; }
+    .reporting-lede { max-width: 52rem; }
+    .reporting-human-inner { grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr); }
   }
 </style>
